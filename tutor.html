@@ -146,7 +146,7 @@ body.kidmode nav.tabs button[data-staff]{display:none}body.kidmode .staff{displa
   <div class="row">
    <button class="btn" id="newStudent">Nuevo estudiante</button>
    <button class="btn sec" id="exportJson">Exportar estudiante (.json)</button>
-   <label class="btn sec" style="display:inline-flex;align-items:center">Importar .json<input type="file" id="importJson" accept=".json,application/json" hidden></label>
+   <label class="btn sec" style="display:inline-flex;align-items:center">Importar respuestas del estudiante (.json)<input type="file" id="importJson" accept=".json,application/json" multiple hidden></label>
    <button class="btn sec" id="exportCsv">Resumen del grupo (.csv)</button>
   </div>
  </div>
@@ -154,7 +154,7 @@ body.kidmode nav.tabs button[data-staff]{display:none}body.kidmode .staff{displa
   <h3>Cómo aplicar</h3>
   <ol>
    <li>Tutor: llena la observación (pestaña 4) al cierre de cada clase o al final de la Clase 6.</li>
-   <li>Estudiante: en la segunda mitad de la Clase 6 (unos 30 a 40 minutos) responde la pestaña 2 y hace los dibujos de la pestaña 3. Usa el botón <b>Entregar al estudiante</b> para ocultar las partes del tutor.</li>
+   <li>Estudiante: en la Clase 6 (unos 30 a 40 minutos) abre el <b>enlace del estudiante</b>, responde y dibuja, y toca «Enviar a mi profe». Sus respuestas llegan a la carpeta de Drive (o te envía el archivo). Impórtalas aquí con <b>Importar respuestas del estudiante</b>: se combinan con tu observación por el nombre. Si el estudiante está contigo en el mismo equipo, también puedes usar el botón <b>Entregar al estudiante</b>.</li>
    <li>Tutor: completa la rúbrica de cada dibujo con el relato del niño y, si aplica, la pestaña 5.</li>
    <li>Revisa el informe, edita los textos que quieras (haz clic sobre ellos) e imprímelo o guárdalo en PDF.</li>
   </ol>
@@ -337,7 +337,7 @@ const ACT={v:'entusiasta y comprometida',a:'positiva, con los altibajos naturale
 const KEY='nuvika_psico_v1';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const blank=()=>({id:'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),datos:{fecha:new Date().toISOString().slice(0,10),curso:CURSO},nino:{},wb:{},int:{},ab:{},dib:{},tutor:{},tec:{},log:{},pat:{},conf:{},comentario:'',override:'',edits:{}});
+const blank=()=>({id:'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),datos:{fecha:new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10),curso:CURSO},nino:{},wb:{},int:{},ab:{},dib:{},tutor:{},tec:{},log:{},pat:{},conf:{},comentario:'',override:'',edits:{}});
 let db={students:{},current:null};
 try{const s=localStorage.getItem(KEY);if(s)db=JSON.parse(s)||db}catch(e){}
 let S=(db.current&&db.students[db.current])||blank();
@@ -579,7 +579,27 @@ $('#newStudent').onclick=()=>{S=blank();db.students[S.id]=S;save();renderAll();s
 const slug=s=>(s||'estudiante').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/gi,'_').toLowerCase();
 function download(name,text,type){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}catch(e){toast('Este visor no permite descargas. Abre el index.html del repositorio en tu navegador.')}}
 $('#exportJson').onclick=()=>download(`nuvika_${slug(S.datos.nombre)}_${S.datos.fecha||''}.json`,JSON.stringify(S),'application/json');
-$('#importJson').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const o=JSON.parse(rd.result);if(!o||typeof o!=='object'||!o.datos)throw 0;fix(o);if(!o.id)o.id=blank().id;db.students[o.id]=o;S=o;save();renderAll();toast('Estudiante importado')}catch(_){toast('El archivo no es una evaluación válida')}};rd.readAsText(f);e.target.value=''};
+const normName=x=>(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').trim().toLowerCase().replace(/\s+/g,' ');
+function mergeIn(o){
+ if(!o||typeof o!=='object'||!o.datos)throw 0;
+ const clean=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
+ if(o.origen==='estudiante'){
+  const key=normName(o.datos.nombre);
+  let t=Object.values(db.students).find(st=>key&&normName(st.datos.nombre)===key);
+  const isNew=!t;if(isNew)t=blank();fix(t);
+  if(o.datos.nombre)t.datos.nombre=String(o.datos.nombre);for(const k of ['edad','grado','grupo'])if(o.datos[k]&&!t.datos[k])t.datos[k]=String(o.datos[k]);
+  if(o.datos.tutor&&!t.datos.tutor)t.datos.tutor=String(o.datos.tutor);
+  for(const g of ['nino','wb','int'])for(const [k,v] of Object.entries(clean(o[g])))if(typeof v==='number')t[g][k]=v;
+  for(const [k,v] of Object.entries(clean(o.ab)))t.ab[k]=String(v);
+  for(const [k,v] of Object.entries(clean(o.dib))){const x=t.dib[k]=t.dib[k]||{};if(v&&typeof v.img==='string'&&/^data:image\//.test(v.img))x.img=v.img;if(v&&v.rel)x.rel=String(v.rel)}
+  t.recibido=o.enviadoEn||new Date().toISOString();db.students[t.id]=t;return [t,isNew?'nuevo':'combinado'];
+ }
+ fix(o);if(!o.id)o.id=blank().id;db.students[o.id]=o;return [o,'nuevo'];
+}
+$('#importJson').onchange=async e=>{const files=[...e.target.files];if(!files.length)return;let n=0,m=0,bad=0,last=null;
+ for(const f of files){try{const [st,how]=mergeIn(JSON.parse(await f.text()));last=st;how==='combinado'?m++:n++}catch(_){bad++}}
+ if(last){S=last;save();renderAll()}
+ toast(`${n} nuevo${n===1?'':'s'} · ${m} combinado${m===1?'':'s'} con tu observación${bad?` · ${bad} archivo${bad===1?'':'s'} no válido${bad===1?'':'s'}`:''}`);e.target.value=''};
 $('#exportCsv').onclick=()=>{const cur=S;const rows=[['Nombre','Edad','Fecha','Tutor','Indicador','Puntaje global',...DIMS.map(D=>D.n),'Perfil','Curso recomendado','Alertas bienestar','Patrones sobre umbral']];
  for(const id in db.students){S=fix(db.students[id]);const R=compute();rows.push([S.datos.nombre||'',S.datos.edad||'',S.datos.fecha||'',S.datos.tutor||'',R.gc?COL[R.gc].n:'',R.gp??'',...DIMS.map(D=>R.dims[D.id].pct??''),R.profile?R.profile[0]:'',R.top.n,R.wbA.length,R.pat.filter(x=>x.flag).map(x=>x.n).join(' | ')])}
  S=cur;download('nuvika_resumen_grupo.csv','﻿'+rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(';')).join('\n'),'text/csv')};

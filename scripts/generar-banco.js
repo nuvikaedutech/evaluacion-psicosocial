@@ -2,7 +2,7 @@ const fs=require('fs');const s=fs.readFileSync(process.argv[2],'utf8');
 const block=s.split('/* ======================= BANCO DE ÍTEMS ======================= */')[1].split('/* ======================= ESTADO')[0];
 const {DIMS,KID,WB,COURSES,DRAW,DOBS,TUT,TEC,LOG,PAT,KSC,TSC,ESC,PSC,ISC}=new Function(block+';return {DIMS,KID,WB,COURSES,DRAW,DOBS,TUT,TEC,LOG,PAT,KSC,TSC,ESC,PSC,ISC}')();
 const dn=id=>DIMS.find(d=>d.id===id).n;let o=[];
-o.push('# Banco de ítems y puntuación\n\n_Generado automáticamente a partir de `index.html`. Si cambias los ítems en el código, vuelve a generar este archivo con `node scripts/generar-banco.js index.html docs/banco-de-items.md`._\n');
+o.push('# Banco de ítems y puntuación\n\n_Generado automáticamente a partir de `tutor.html`. Si cambias los ítems en el código, vuelve a generar este archivo con `node scripts/generar-banco.js tutor.html guias/banco-de-items.md`._\n');
 o.push('## Dimensiones\n\n| Código | Dimensión | Perfil cuando es la más alta |\n|---|---|---|');DIMS.forEach(d=>o.push(`| ${d.id} | ${d.n} | ${d.prof[0]} |`));
 o.push(`\n## A. Autorreporte del estudiante (Misión 1)\n\nEscala: ${KSC.map((l,i)=>`${i+1} = ${l}`).join(' · ')}. Los ítems marcados (R) se invierten (5 − respuesta).\n\n| # | Dimensión | Frase |\n|---|---|---|`);
 KID.forEach(k=>o.push(`| ${k.id} | ${dn(k.d)} | ${k.t}${k.r?' (R)':''} |`));

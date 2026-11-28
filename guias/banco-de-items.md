@@ -1,6 +1,6 @@
 # Banco de ítems y puntuación
 
-_Generado automáticamente a partir de `index.html`. Si cambias los ítems en el código, vuelve a generar este archivo con `node scripts/generar-banco.js index.html docs/banco-de-items.md`._
+_Generado automáticamente a partir de `tutor.html`. Si cambias los ítems en el código, vuelve a generar este archivo con `node scripts/generar-banco.js tutor.html guias/banco-de-items.md`._
 
 ## Dimensiones
 

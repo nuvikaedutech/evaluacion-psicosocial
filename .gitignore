@@ -1,0 +1,6 @@
+# Datos de estudiantes: nunca al repositorio
+datos/*
+!datos/.gitkeep
+nuvika_*.json
+nuvika_*.csv
+*.pdf

@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluación psicosocial Nuvika</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálida y cuidadosa con el niño; clara y profesional para el tutor y la familia.
+   IDEA: la bitácora de misiones de Parkour 3D: cada parte es una misión que el niño o el tutor completa.
+   PICTURE: el formulario mismo, con caritas grandes, lienzo de dibujo y el semáforo del informe.
+   COLOUR and TYPE: turquesa Nuvika dominante, ámbar de apoyo, coral de acento; Nunito redondeada.
+   LAYOUT: una columna tranquila de 900px, pestañas de misión arriba, informe imprimible en A4. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F4F8FB,#0B1220);--card:light-dark(#FFFFFF,#111A2E);--ink:light-dark(#0F172A,#E7EEF8);
+--mu:light-dark(#475569,#9FB0C8);--li:light-dark(#E2E8F0,#26344F);
+--tq:light-dark(#0284C7,#38BDF8);--tq2:light-dark(#E0F2FE,#0C2A40);--tqd:#075985;
+--am:#FBBF24;--am2:light-dark(#FFF4D6,#3A2E0A);--co:#EF645B;--co2:light-dark(#FFF0EB,#3D1A17);
+--ve:#10B981;--ve2:light-dark(#DCFCE7,#0D3324);--na:#F97316;--na2:light-dark(#FFEDD5,#3A2210)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:920px;margin:0 auto;padding:20px max(4vw,14px) 80px}
+header.app{background:var(--tq);color:#fff;padding:22px max(4vw,14px) 0}
+header.app .in{max-width:920px;margin:0 auto}
+.brand{font-weight:900;letter-spacing:.04em;font-size:15px;opacity:.9}
+h1{font-size:clamp(26px,4.5vw,40px);line-height:1.08;margin:4px 0 6px;text-wrap:balance;font-weight:900}
+header.app p{margin:0 0 14px;max-width:62ch;opacity:.95}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding-top:6px;scrollbar-width:none}
+nav.tabs button{flex:none;border:0;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-weight:800;padding:11px 16px;border-radius:14px 14px 0 0;cursor:pointer;min-height:44px}
+nav.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+nav.tabs .pg{font-size:12px;font-weight:700;opacity:.8;margin-left:6px}
+section.tab{display:none}section.tab.on{display:block}
+h2{font-size:clamp(22px,3.4vw,30px);line-height:1.1;margin:10px 0 6px;font-weight:900;text-wrap:balance}
+h3{font-size:19px;margin:0 0 6px;font-weight:800}
+.lead{color:var(--mu);margin:0 0 18px;max-width:68ch}
+.card{background:var(--card);border:1px solid var(--li);border-radius:20px;padding:20px;margin:14px 0}
+.who{font-size:13px;font-weight:800;color:var(--tq);margin-bottom:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px 16px}
+label.f{display:block;font-weight:700;font-size:14px}
+input[type=text],input[type=number],input[type=date],textarea,select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--li);border-radius:12px;background:var(--bg);color:var(--ink);margin-top:4px;min-height:44px}
+textarea{min-height:84px;resize:vertical}
+:focus-visible{outline:3px solid var(--am);outline-offset:2px}
+.btn{font:inherit;font-weight:800;border:0;border-radius:14px;padding:11px 18px;min-height:44px;cursor:pointer;background:var(--tq);color:#fff}
+.btn.sec{background:var(--tq2);color:var(--ink)}.btn.warn{background:var(--co2);color:var(--co)}
+.btn.sm{padding:7px 12px;min-height:38px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.item{padding:14px 0;border-top:1px solid var(--li)}.item:first-of-type{border-top:0}
+.q{font-weight:700;margin:0 0 10px}.q small{display:block;font-weight:600;color:var(--mu);font-size:13px}
+.sc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.sc.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt{font:inherit;font-size:14px;font-weight:700;border:2px solid var(--li);background:var(--bg);color:var(--ink);border-radius:14px;padding:8px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:48px;text-align:center;line-height:1.2}
+.opt[aria-pressed=true]{border-color:var(--tq);background:var(--tq2)}
+.kid .q{font-size:18px}.kid .opt{font-size:15px;padding:10px 6px}
+.mission{display:flex;align-items:center;gap:12px;margin:22px 0 4px}
+.mission b{background:var(--am);color:#0F172A;border-radius:12px;padding:4px 12px;font-weight:900;font-size:14px;flex:none}
+.note{background:var(--am2);border-radius:14px;padding:12px 14px;font-size:14px}
+.alert{background:var(--co2);border:2px solid var(--co);border-radius:16px;padding:14px 16px;margin:12px 0}
+.ok{background:var(--ve2);border-radius:14px;padding:12px 14px}
+/* dibujo */
+.draw{display:grid;gap:10px}
+.canvasbox{border:2px dashed var(--li);border-radius:16px;overflow:hidden;background:#fff;touch-action:none}
+.canvasbox canvas{display:block;width:100%;height:auto;cursor:crosshair;touch-action:none}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sw{width:36px;height:36px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1.5px var(--li);cursor:pointer;padding:0}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--tq)}
+.tb{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--li);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 10px;min-height:38px;cursor:pointer}
+.tb[aria-pressed=true]{border-color:var(--tq);background:var(--tq2)}
+.obs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin-top:6px}
+details.tut{background:var(--tq2);border-radius:14px;padding:10px 14px}
+details.tut summary{font-weight:800;cursor:pointer;min-height:32px}
+/* informe */
+.panel{border:2px solid var(--tq);border-radius:20px;padding:18px;background:var(--card);margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 8px;border-bottom:1px solid var(--li);text-align:left}td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:15px}.chk input{width:22px;height:22px;flex:none;margin-top:2px}
+#report{background:#fff;color:#0F172A;border-radius:20px;padding:clamp(18px,4vw,40px);border:1px solid #E2E8F0}
+#report h2{font-size:28px;margin:0}#report h3{font-size:18px;margin:22px 0 8px;color:#075985}
+.rhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-bottom:3px solid #0284C7;padding-bottom:12px;margin-bottom:16px}
+.rhead .meta{font-size:14px;color:#475569}
+.sem{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;border-radius:18px;padding:18px;margin:8px 0 6px}
+.light{display:flex;flex-direction:column;gap:8px;background:#1E293B;padding:10px;border-radius:30px}
+.light i{display:block;width:34px;height:34px;border-radius:50%;background:#334155}
+.sem .lbl{font-size:13px;font-weight:800;color:#475569}.sem .big{font-size:24px;font-weight:900;line-height:1.15;margin:2px 0 6px}
+.bars .b{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 92px;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.bars .t{background:#EEF2F7;border-radius:10px;height:16px;overflow:hidden}.bars .t span{display:block;height:100%;border-radius:10px}
+.bars .c{font-weight:800;font-size:13px;white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.box{border-radius:16px;padding:14px 16px}.box p{margin:6px 0}.box .tip{font-size:14px;color:#334155}
+.draws{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px}
+.draws figure{margin:0;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;break-inside:avoid}
+.draws img{width:100%;display:block;aspect-ratio:10/7;object-fit:contain;background:#fff}
+.draws figcaption{padding:8px 10px;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{border-radius:20px;padding:5px 11px;font-size:13px;font-weight:700}
+.rec{border:2px solid #0284C7;border-radius:16px;padding:14px 16px;background:#F0F9FF}
+.rec .nm{font-size:22px;font-weight:900;color:#075985}
+.soft{background:#F5F3FF;border-radius:16px;padding:14px 16px;border-left:0}
+.disc{font-size:12.5px;color:#64748B;margin-top:22px;border-top:1px solid #E2E8F0;padding-top:10px}
+.ed{border-radius:8px;outline:1px dashed transparent}.ed:hover{outline-color:#94A3B8}.ed:focus{outline:2px solid #FBBF24}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0F172A;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1}
+.kidbar{display:none}
+body.kidmode nav.tabs button[data-staff]{display:none}body.kidmode .staff{display:none!important}body.kidmode .kidbar{display:flex}
+.list li{margin:4px 0}
+@media (max-width:600px){.sc{grid-template-columns:repeat(2,minmax(0,1fr))}.sc.k3{grid-template-columns:repeat(3,minmax(0,1fr))}.bars .b{grid-template-columns:minmax(0,1fr) 84px}.bars .t{grid-column:1/-1;order:3}.sem{grid-template-columns:1fr}.light{flex-direction:row;width:max-content}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+ @page{size:A4;margin:14mm}
+ body{background:#fff}header.app,nav,.noprint,.panel,section.tab:not(#t-informe),.toast{display:none!important}
+ #t-informe{display:block!important}.wrap{padding:0;max-width:none}
+ #report{border:0;padding:0}.ed{outline:0!important}
+ .draws figure,.box,.rec,.soft,.sem{break-inside:avoid}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="app">
+ <div class="in">
+  <div class="brand">NUVIKA GAME STUDIO · PARKOUR 3D EN UNITY</div>
+  <h1>Bitácora socioemocional del constructor</h1>
+  <p class="staff">Evaluación psicosocial de cierre de curso: autorreporte del estudiante, dibujos, observación del tutor e informe para acudientes.</p>
+  <p class="kidbar" style="display:none">¡Hola, constructor(a)! Responde con sinceridad: aquí no hay respuestas buenas ni malas.</p>
+  <nav class="tabs" role="tablist" id="tabs">
+   <button data-tab="datos" data-staff role="tab">1 · Datos</button>
+   <button data-tab="nino" role="tab">2 · Mis respuestas<span class="pg" id="pg-nino"></span></button>
+   <button data-tab="dibujos" role="tab">3 · Mis dibujos<span class="pg" id="pg-dib"></span></button>
+   <button data-tab="tutor" data-staff role="tab">4 · Observación tutor<span class="pg" id="pg-tut"></span></button>
+   <button data-tab="patrones" data-staff role="tab">5 · Patrones de aprendizaje</button>
+   <button data-tab="informe" data-staff role="tab">6 · Informe</button>
+  </nav>
+ </div>
+</header>
+
+<div class="wrap">
+
+<!-- 1 DATOS -->
+<section class="tab" id="t-datos">
+ <h2>Datos del estudiante</h2>
+ <p class="lead">Completa estos datos antes de entregar el dispositivo al estudiante. Todo se guarda solo en este navegador.</p>
+ <div class="card"><div class="grid" id="datosForm"></div></div>
+ <div class="card">
+  <h3>Estudiantes guardados en este equipo</h3>
+  <ul class="list" id="studentList"></ul>
+  <div class="row">
+   <button class="btn" id="newStudent">Nuevo estudiante</button>
+   <button class="btn sec" id="exportJson">Exportar estudiante (.json)</button>
+   <label class="btn sec" style="display:inline-flex;align-items:center">Importar .json<input type="file" id="importJson" accept=".json,application/json" hidden></label>
+   <button class="btn sec" id="exportCsv">Resumen del grupo (.csv)</button>
+  </div>
+ </div>
+ <div class="card">
+  <h3>Cómo aplicar</h3>
+  <ol>
+   <li>Tutor: llena la observación (pestaña 4) al cierre de cada clase o al final de la Clase 6.</li>
+   <li>Estudiante: en la segunda mitad de la Clase 6 (unos 30 a 40 minutos) responde la pestaña 2 y hace los dibujos de la pestaña 3. Usa el botón <b>Entregar al estudiante</b> para ocultar las partes del tutor.</li>
+   <li>Tutor: completa la rúbrica de cada dibujo con el relato del niño y, si aplica, la pestaña 5.</li>
+   <li>Revisa el informe, edita los textos que quieras (haz clic sobre ellos) e imprímelo o guárdalo en PDF.</li>
+  </ol>
+  <button class="btn" id="toKid">Entregar al estudiante</button>
+ </div>
+</section>
+
+<!-- 2 NIÑO -->
+<section class="tab kid" id="t-nino">
+ <h2>Mis respuestas de constructor</h2>
+ <p class="lead">Lee cada frase y toca la carita que más se parece a ti. Si no entiendes una frase, pídele ayuda al profe.</p>
+ <div id="kidForm"></div>
+</section>
+
+<!-- 3 DIBUJOS -->
+<section class="tab kid" id="t-dibujos">
+ <h2>Mis dibujos</h2>
+ <p class="lead">Dibuja con el mouse, el dedo o un lápiz digital. También puedes dibujar en papel y el profe le toma una foto. Cuando termines, cuéntale al profe qué dibujaste.</p>
+ <div id="drawForm"></div>
+</section>
+
+<!-- 4 TUTOR -->
+<section class="tab" id="t-tutor">
+ <h2>Observación del tutor</h2>
+ <p class="lead">Marca con qué frecuencia observaste cada conducta durante las 6 clases. Piensa en el conjunto del curso, no en un solo día.</p>
+ <div id="tutorForm"></div>
+</section>
+
+<!-- 5 PATRONES -->
+<section class="tab" id="t-patrones">
+ <h2>Patrones de aprendizaje</h2>
+ <p class="lead">Esta lista no diagnostica nada. Sirve para registrar de forma ordenada patrones que se repiten y decidir, con la coordinación, si vale la pena sugerir a la familia una valoración profesional. Marca solo lo que viste de forma repetida, en distintas clases y comparado con el resto del grupo.</p>
+ <div class="note">El informe solo menciona estos patrones si se cumplen tres condiciones: el patrón supera el umbral, lo observaste en al menos 3 clases y lo revisaste con la coordinación académica.</div>
+ <div id="patForm"></div>
+</section>
+
+<!-- 6 INFORME -->
+<section class="tab" id="t-informe">
+ <div class="panel" id="panel"></div>
+ <div class="row noprint" style="margin:10px 0 14px">
+  <button class="btn" id="printBtn">Imprimir o guardar PDF</button>
+  <button class="btn sec" id="copyBtn">Copiar texto del informe</button>
+  <button class="btn sec" id="resetEd">Restablecer textos editados</button>
+ </div>
+ <p class="noprint" style="font-size:14px;color:var(--mu);margin-top:-4px">Haz clic sobre cualquier párrafo del informe para editarlo antes de imprimir.</p>
+ <div id="report"></div>
+</section>
+
+<div class="kidbar row noprint" style="margin-top:24px;justify-content:space-between">
+ <span style="font-size:14px;color:var(--mu)">Cuando termines, avísale a tu profe.</span>
+ <button class="btn sec sm" id="toStaff">Volver al modo tutor</button>
+</div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ======================= BANCO DE ÍTEMS ======================= */
+const CURSO='Parkour 3D en Unity';
+const DIMS=[
+ {id:'AUT',n:'Confianza en sí mismo',fuerte:'{n} confía en sus capacidades y muestra con orgullo lo que construye.',crecer:'{n} está aprendiendo a confiar más en sus propias ideas; a veces duda de lo que hace aunque le esté quedando bien.',tip:'Pídanle que les muestre su juego y pregunten «¿cómo lo hiciste?» antes de opinar. Celebren el proceso, no solo el resultado.',prof:['Creador seguro','confía en sus ideas y se atreve a mostrarlas']},
+ {id:'FRU',n:'Perseverancia ante los retos',fuerte:'Cuando algo no funciona, {n} lo vuelve a intentar y busca otro camino.',crecer:'Ante los errores, a {n} todavía le cuesta insistir; con acompañamiento aprende que equivocarse es parte de crear.',tip:'Cuando algo salga mal en casa, cuenten en voz alta un error propio y cómo lo resolvieron. En el curso decimos: un error es un respawn, no un game over.',prof:['Constructor persistente','ve cada error como un nuevo intento']},
+ {id:'EMO',n:'Manejo de emociones',fuerte:'{n} reconoce cómo se siente y encuentra formas de calmarse.',crecer:'Las emociones intensas, como la frustración, a veces le ganan a {n}; está aprendiendo a nombrarlas y a tomar una pausa.',tip:'Pongan nombre a las emociones («veo que estás frustrado») y acuerden juntos una pausa de calma antes de volver a intentarlo.',prof:['Piloto sereno','mantiene la calma cuando el juego se complica']},
+ {id:'SOC',n:'Trabajo en equipo',fuerte:'{n} se relaciona bien con sus compañeros, comparte y ayuda.',crecer:'Trabajar en equipo es un reto para {n}; se beneficia de oportunidades para compartir ideas y escuchar a otros.',tip:'Propongan juegos cooperativos en familia, donde se gana en equipo, y pídanle que enseñe algo a un hermano o primo.',prof:['Líder de tripulación','disfruta construir con otros y ayudar a sus compañeros']},
+ {id:'MOT',n:'Motivación y curiosidad',fuerte:'{n} llega con entusiasmo y con ganas de entender cómo funcionan los juegos por dentro.',crecer:'El interés de {n} varía según la actividad; los retos cortos y con sentido le ayudan a engancharse.',tip:'Reserven un rato a la semana para que les enseñe algo que aprendió. Explicar refuerza lo aprendido y la motivación.',prof:['Explorador curioso','llega con preguntas y se emociona con cada misión']},
+ {id:'ATE',n:'Atención y organización',fuerte:'{n} sigue los pasos con orden y termina lo que empieza.',crecer:'Mantener la atención durante toda la tarea es un desafío para {n}; le sirven instrucciones cortas y una lista de pasos.',tip:'Dividan las tareas en pasos cortos con una lista para chulear, como las misiones del curso, y con pausas breves entre ellas.',prof:['Estratega enfocado','sigue el plan paso a paso hasta completar la misión']}
+];
+const KID=[
+ {id:'a1',d:'AUT',t:'Cuando termino un nivel de mi juego, me siento orgulloso(a) de lo que hice.'},
+ {id:'f1',d:'FRU',t:'Si mi personaje cae en la lava muchas veces, lo vuelvo a intentar.'},
+ {id:'e1',d:'EMO',t:'Cuando me enojo, sé qué hacer para calmarme.'},
+ {id:'s1',d:'SOC',t:'Me gusta ayudar a un compañero cuando se queda atascado.'},
+ {id:'m1',d:'MOT',t:'Me emociona venir a la clase de Nuvika.'},
+ {id:'t1',d:'ATE',t:'Puedo seguir los pasos que explica el profe sin perderme.'},
+ {id:'a2',d:'AUT',t:'Creo que soy bueno(a) aprendiendo cosas nuevas en el computador.'},
+ {id:'f2',d:'FRU',t:'Cuando mi código no funciona, me dan ganas de dejarlo todo.',r:1},
+ {id:'e2',d:'EMO',t:'A veces me enojo tanto que grito o golpeo cosas.',r:1},
+ {id:'s2',d:'SOC',t:'Pido ayuda cuando la necesito.'},
+ {id:'m2',d:'MOT',t:'En casa sigo pensando en ideas para mi juego.'},
+ {id:'t2',d:'ATE',t:'Se me olvida lo que tenía que hacer a mitad de la tarea.',r:1},
+ {id:'a3',d:'AUT',t:'Me da pena mostrar mi juego a los demás.',r:1},
+ {id:'f3',d:'FRU',t:'Prefiero un reto difícil que uno muy fácil.'},
+ {id:'e3',d:'EMO',t:'Puedo decir con palabras cómo me siento.'},
+ {id:'s3',d:'SOC',t:'Me cuesta trabajar con otros niños.',r:1},
+ {id:'m3',d:'MOT',t:'Me pregunto cómo funcionan los videojuegos por dentro.'},
+ {id:'t3',d:'ATE',t:'Termino las misiones que empiezo.'},
+ {id:'a4',d:'AUT',t:'Si alguien me dice que mi juego quedó bonito, le creo.'},
+ {id:'f4',d:'FRU',t:'Cuando me equivoco, busco otra forma de hacerlo.'},
+ {id:'e4',d:'EMO',t:'Si pierdo en un juego, se me pasa rápido.'},
+ {id:'s4',d:'SOC',t:'Escucho las ideas de los demás aunque sean distintas a las mías.'},
+ {id:'m4',d:'MOT',t:'Me aburro rápido en las clases.',r:1},
+ {id:'t4',d:'ATE',t:'Cuando hay ruido, igual me puedo concentrar.'}
+];
+const WB=[
+ {id:'b1',t:'Muchos días me siento triste o sin ganas de hacer cosas.',alert:v=>v>=3,soft:'algunos días se siente triste o con pocas ganas'},
+ {id:'b2',t:'En el colegio o en internet alguien me molesta o me hace sentir mal.',alert:v=>v>=3,soft:'en ocasiones alguien en el colegio o en internet le hace sentir mal'},
+ {id:'b3',t:'Me preocupo mucho por cosas que podrían pasar.',alert:v=>v>=3,soft:'se preocupa con frecuencia por cosas que podrían pasar'},
+ {id:'b4',t:'Tengo a alguien en casa con quien puedo hablar de lo que siento.',alert:v=>v<=2,soft:'le gustaría tener más espacios para hablar de lo que siente'}
+];
+const COURSES=[
+ {id:'unity2',n:'Unity · Nivel 2',k:'Hacer juegos 3D más grandes, con enemigos, menús y muchos niveles',d:'El siguiente paso natural: juegos 3D más completos, con enemigos, menús y varios niveles.'},
+ {id:'roblox',n:'Roblox Studio',k:'Crear juegos para jugar en línea con mis amigos',d:'Crear y publicar juegos multijugador para compartir con amigos, programando en Lua.'},
+ {id:'minecraft',n:'Minecraft Education',k:'Construir y programar mundos con bloques',d:'Construir y programar mundos con bloques; ideal para la creatividad y el trabajo colaborativo.'},
+ {id:'codeorg',n:'Code.org',k:'Resolver acertijos y retos de lógica paso a paso',d:'Fortalecer la lógica de programación con retos visuales paso a paso.'},
+ {id:'python',n:'Python',k:'Escribir código de verdad, como los programadores',d:'Dar el salto al código escrito, como lo hacen los programadores profesionales.'},
+ {id:'ai',n:'Inteligencia Artificial',k:'Enseñarle a una computadora a reconocer cosas y a conversar',d:'Descubrir cómo las computadoras aprenden a reconocer imágenes, sonidos y a conversar.'},
+ {id:'cyber',n:'Ciberseguridad',k:'Ser detective digital y proteger cuentas de los hackers',d:'Aprender a proteger cuentas y datos, y a navegar seguro en internet.'}
+];
+const DRAW=[
+ {id:'d1',dim:'AUT',t:'Yo, creando mi videojuego',p:'Dibújate a ti mismo trabajando en tu juego. ¿Dónde estás? ¿Qué cara tienes?',ask:'¿Quién es esa persona? ¿Qué está pensando o sintiendo?'},
+ {id:'d2',dim:'MOT',t:'El mundo de mi juego soñado',p:'Si pudieras crear cualquier juego, ¿cómo sería su mundo? Dibuja el lugar, los personajes y los retos.',ask:'¿De qué se trata tu juego? ¿Qué es lo más divertido?'},
+ {id:'d3',dim:'FRU',t:'Cuando algo me sale mal…',p:'Haz una historieta de dos partes: a la izquierda, algo que sale mal en tu juego; a la derecha, qué haces después.',ask:'¿Qué pasó? ¿Cómo te sentiste? ¿Qué hiciste para resolverlo?'},
+ {id:'d4',dim:'SOC',t:'Con quién me gusta crear y jugar (opcional)',p:'Dibuja a las personas con las que te gusta jugar o crear cosas.',ask:'¿Quiénes son? ¿Qué hacen juntos?'}
+];
+const DOBS=[
+ {k:'comp',n:'Nivel de elaboración',o:[[1,'Incompleto'],[2,'Básico'],[3,'Completo'],[4,'Muy elaborado']]},
+ {k:'color',n:'Uso del color',o:[[1,'Uno solo'],[2,'Pocos'],[3,'Variados'],[4,'Muy variados']]},
+ {k:'fig',n:'Figura principal',o:[['peq','Muy pequeña'],['prop','Proporcionada'],['gra','Muy grande'],['na','No aplica']]},
+ {k:'emo',n:'Emoción que expresa',o:[['alegria','Alegría'],['calma','Calma'],['tristeza','Tristeza'],['enojo','Enojo'],['miedo','Miedo'],['nd','No se distingue']]},
+ {k:'pers',n:'Otras personas',o:[['no','Ninguna'],['una','Una'],['varias','Varias']]},
+ {k:'sol',n:'¿Muestra una solución o ayuda?',o:[['si','Sí'],['no','No'],['na','No aplica']]}
+];
+const TUT=[
+ {id:'ta1',d:'AUT',t:'Muestra su juego con gusto (por ejemplo, en el Gran lanzamiento de la Clase 6).'},
+ {id:'ta2',d:'AUT',t:'Toma decisiones de diseño propias sin pedir aprobación a cada paso.'},
+ {id:'ta3',d:'AUT',t:'Habla de sí mismo de forma positiva («yo puedo», «me quedó bien»).'},
+ {id:'tf1',d:'FRU',t:'En la Clase 3 (lava y respawn) reintenta tras fallar, sin abandonar.'},
+ {id:'tf2',d:'FRU',t:'Ante errores en la consola o scripts que no funcionan, busca solución antes de rendirse.'},
+ {id:'tf3',d:'FRU',t:'Acepta la ayuda del tutor y lo vuelve a intentar.'},
+ {id:'te1',d:'EMO',t:'Mantiene la calma cuando algo no funciona.'},
+ {id:'te2',d:'EMO',t:'Se recupera en pocos minutos después de un momento de frustración.'},
+ {id:'te3',d:'EMO',t:'Expresa con palabras lo que le molesta, en lugar de gritar, golpear o desconectarse.'},
+ {id:'ts1',d:'SOC',t:'Ayuda a compañeros o comparte su pantalla cuando alguien se atasca.'},
+ {id:'ts2',d:'SOC',t:'Respeta turnos de palabra y los acuerdos del grupo.'},
+ {id:'ts3',d:'SOC',t:'Recibe comentarios sobre su juego sin molestarse.'},
+ {id:'tm1',d:'MOT',t:'Participa en el check-in («Tripulación lista») y en las votaciones de inicio.'},
+ {id:'tm2',d:'MOT',t:'Propone ideas extra por iniciativa propia (más monedas, decoración, sonidos, magia).'},
+ {id:'tm3',d:'MOT',t:'Llega puntual, con el proyecto abierto y listo para trabajar.'},
+ {id:'tt1',d:'ATE',t:'Sigue las seis tareas de la clase en orden.'},
+ {id:'tt2',d:'ATE',t:'Retoma la tarea por sí mismo después de una interrupción.'},
+ {id:'tt3',d:'ATE',t:'Completa la tarea dentro del tiempo del guion.'}
+];
+const TEC=[
+ {id:'csharp',t:'Comprende y modifica scripts en C# (movimiento, respawn, puntaje).'},
+ {id:'editor',t:'Maneja el editor de Unity con autonomía (escena, inspector, prefabs).'},
+ {id:'logica',t:'Pensamiento lógico: causa y efecto, condiciones «si… entonces».'},
+ {id:'lectura',t:'Lee y escribe con fluidez suficiente para seguir instrucciones escritas.'}
+];
+const LOG=[
+ {id:'c1',t:'Clase 1 · Primer nivel de parkour construido'},
+ {id:'c2',t:'Clase 2 · Personaje con movimiento y cámara'},
+ {id:'c3',t:'Clase 3 · Lava y respawn funcionando'},
+ {id:'c4',t:'Clase 4 · Monedas y marcador de puntos'},
+ {id:'c5',t:'Clase 5 · Magia y transiciones'},
+ {id:'c6',t:'Clase 6 · Sonido y juego compilado (Build & Run)'}
+];
+const PAT=[
+ {g:'ATN',n:'Atención y nivel de actividad',prof:'un psicólogo infantil o un neuropediatra',
+  txt:'Observamos que {n} tiene una forma muy propia de manejar su atención y su energía: a veces su mente va más rápido que la actividad, y otras veces se sumerge tan profundo en lo que le apasiona que le cuesta cambiar de tarea.',
+  items:[['p1','Se distrae con estímulos del entorno más que la mayoría del grupo.'],['p2','Le cuesta esperar su turno o interrumpe con frecuencia.'],['p3','Necesita moverse constantemente (se levanta, se balancea, manipula objetos).'],['p4','Olvida pasos de una instrucción reciente aunque la haya entendido.'],['p5','Empieza varias cosas y deja la mayoría sin terminar.'],['p6','Se concentra con tanta intensidad en algo que es muy difícil cambiarlo de actividad.']]},
+ {g:'SOC',n:'Comunicación social y flexibilidad',prof:'un psicólogo infantil o un neuropsicólogo',
+  txt:'Notamos que {n} vive las interacciones y los cambios de una manera particular: disfruta mucho sus temas favoritos, en los que muestra gran conocimiento, y a veces necesita más tiempo o anticipación para adaptarse a los cambios o para leer lo que sienten los demás.',
+  items:[['q1','Prefiere de forma marcada trabajar solo y evita la interacción aun cuando se le invita.'],['q2','Se altera mucho ante cambios de plan, de puesto o de rutina.'],['q3','Interpreta de forma muy literal bromas, ironías o expresiones.'],['q4','Tiene intereses muy intensos y específicos de los que habla con mucho detalle.'],['q5','Le cuesta leer señales sociales (cuándo el otro está aburrido o molesto).'],['q6','Repite frases, movimientos o rutinas de manera notable.']]},
+ {g:'SEN',n:'Procesamiento sensorial',prof:'un terapeuta ocupacional',
+  txt:'Percibimos que {n} vive los sonidos, las luces u otros estímulos del entorno con una intensidad distinta a la de sus compañeros, y eso a veces influye en cómo se siente durante la clase.',
+  items:[['r1','Le molestan de forma notable los ruidos, los sonidos del juego o el volumen alto (por ejemplo, en la Clase 6).'],['r2','Reacciona con mucha intensidad a luces, texturas o contacto físico.'],['r3','Busca estímulos intensos (volumen alto, girar, tocarlo todo) más que sus pares.']]},
+ {g:'LEC',n:'Lectoescritura y coordinación',prof:'un fonoaudiólogo o un psicopedagogo',
+  txt:'Vimos que {n} comprende muy bien las ideas cuando se le explican en voz alta, y que la lectura, la escritura o la coordinación del mouse y el teclado le exigen un esfuerzo extra.',
+  items:[['w1','Comprende bien lo que se explica oralmente pero le cuesta mucho leer las instrucciones escritas.'],['w2','Invierte u omite letras al escribir nombres o código (por ejemplo, Rigidbody, transform).'],['w3','Tiene dificultad notable para coordinar mouse y teclado al mismo tiempo.'],['w4','Confunde izquierda y derecha o la orientación espacial más de lo esperado para su edad.']]}
+];
+const KSC=['Nada como yo','Un poquito','Bastante','¡Muy como yo!'];
+const TSC=['Rara vez','A veces','Frecuente','Casi siempre'];
+const ESC=['Inicial','En proceso','Logrado','Destacado'];
+const PSC=['No observado','Ocasional','Frecuente','Muy frecuente'];
+const ISC=['No mucho','Me gusta','¡Me encanta!'];
+const COL={v:{n:'Verde',l:'Fortaleza',c:'#10B981',bg:'#DCFCE7',g:'Actitud y bienestar muy positivos'},a:{n:'Amarillo',l:'En desarrollo',c:'#F5B301',bg:'#FFF4D6',g:'Buen proceso, con aspectos por fortalecer'},n:{n:'Naranja',l:'Necesita acompañamiento',c:'#F97316',bg:'#FFEDD5',g:'Requiere acompañamiento cercano'}};
+const ACT={v:'entusiasta y comprometida',a:'positiva, con los altibajos naturales de quien está aprendiendo',n:'que todavía se está acomodando al ritmo y a las exigencias del grupo'};
+
+/* ======================= ESTADO ======================= */
+const KEY='nuvika_psico_v1';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const blank=()=>({id:'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),datos:{fecha:new Date().toISOString().slice(0,10),curso:CURSO},nino:{},wb:{},int:{},ab:{},dib:{},tutor:{},tec:{},log:{},pat:{},conf:{},comentario:'',override:'',edits:{}});
+let db={students:{},current:null};
+try{const s=localStorage.getItem(KEY);if(s)db=JSON.parse(s)||db}catch(e){}
+let S=(db.current&&db.students[db.current])||blank();
+const fix=o=>{const b=blank();for(const k in b)if(o[k]==null)o[k]=b[k];return o};
+fix(S);
+let saveT;
+function save(){db.students[S.id]=S;db.current=S.id;clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast('No se pudo guardar en este navegador. Exporta el archivo .json del estudiante.')}},250)}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)}
+const nm=()=>(S.datos.nombre||'').trim().split(/\s+/)[0]||'El estudiante';
+const fill=s=>s.replaceAll('{n}',nm());
+
+/* ======================= COMPONENTES ======================= */
+const FC=['#EF645B','#F59E0B','#38BDF8','#10B981'];
+const MOUTH=['M12 28 Q20 21 28 28','M12 25 L28 25','M12 23 Q20 29 28 23','M11 22 Q20 33 29 22'];
+const face=i=>`<svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="${FC[i]}"/><circle cx="14" cy="16" r="2.6" fill="#0F172A"/><circle cx="26" cy="16" r="2.6" fill="#0F172A"/><path d="${MOUTH[i]}" stroke="#0F172A" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`;
+function scale(g,id,labels,start,faces){
+ return `<div class="sc${labels.length===3?' k3':''}" role="group">${labels.map((l,i)=>{const v=start+i;return `<button type="button" class="opt" data-g="${g}" data-k="${id}" data-v="${v}" aria-pressed="${S[g][id]===v}">${faces?face(i):''}<span>${esc(l)}</span></button>`}).join('')}</div>`}
+const item=(g,it,labels,start,faces,sub)=>`<div class="item"><p class="q">${esc(it.t)}${sub?`<small>${esc(sub)}</small>`:''}</p>${scale(g,it.id,labels,start,faces)}</div>`;
+
+function renderDatos(){
+ const F=[['nombre','Nombre completo del estudiante','text'],['edad','Edad (años)','number'],['grado','Grado escolar','text'],['acudiente','Nombre del acudiente','text'],['tutor','Tutor(a) que evalúa','text'],['grupo','Grupo / horario','text'],['fecha','Fecha','date'],['curso','Curso','text']];
+ $('#datosForm').innerHTML=F.map(([k,l,t])=>`<label class="f">${l}<input type="${t}" data-f="${k}" ${t==='number'?'min="5" max="18"':''} value="${esc(S.datos[k]||'')}"></label>`).join('');
+ const ids=Object.keys(db.students);
+ $('#studentList').innerHTML=ids.length?ids.map(id=>{const st=db.students[id];return `<li class="row"><span style="flex:1"><b>${esc(st.datos.nombre||'Sin nombre')}</b> · ${esc(st.datos.edad||'?')} años · ${esc(st.datos.fecha||'')}${id===S.id?' · <i>abierto</i>':''}</span>${id===S.id?'':`<button class="btn sec sm" data-open="${esc(id)}">Abrir</button>`}<button class="btn warn sm" data-del="${esc(id)}">Eliminar</button></li>`}).join(''):'<li>Aún no hay estudiantes guardados.</li>';
+}
+function renderKid(){
+ let h='<div class="mission"><b>Misión 1</b><h3>Así soy cuando creo videojuegos</h3></div><div class="card">';
+ h+=KID.map(it=>item('nino',it,KSC,1,true)).join('')+'</div>';
+ h+='<div class="mission"><b>Misión 2</b><h3>Cómo me siento</h3></div><div class="card"><p class="note" style="margin-top:0">Estas preguntas nos ayudan a cuidarte. Solo las leen tu profe y la coordinación.</p>';
+ h+=WB.map(it=>item('wb',it,KSC,1,true)).join('')+'</div>';
+ h+='<div class="mission"><b>Misión 3</b><h3>¿Qué me gustaría aprender después?</h3></div><div class="card">';
+ h+=COURSES.map(c=>item('int',{id:c.id,t:c.k},ISC,1,false)).join('')+'</div>';
+ h+=`<div class="mission"><b>Misión 4</b><h3>Cuéntanos</h3></div><div class="card">
+ <label class="f">¿Qué fue lo que más te gustó del curso?<textarea data-ab="gusto">${esc(S.ab.gusto||'')}</textarea></label>
+ <label class="f" style="margin-top:12px">¿Qué fue lo más difícil para ti?<textarea data-ab="dificil">${esc(S.ab.dificil||'')}</textarea></label>
+ <label class="f" style="margin-top:12px">Si tu juego pudiera hablar, ¿qué diría de ti?<textarea data-ab="juego">${esc(S.ab.juego||'')}</textarea></label></div>`;
+ $('#kidForm').innerHTML=h;
+}
+const PALETTE=['#0F172A','#64748B','#EF4444','#F97316','#FBBF24','#22C55E','#0EA5E9','#6366F1','#A855F7','#EC4899','#92400E','#FFFFFF'];
+function renderDraw(){
+ $('#drawForm').innerHTML=DRAW.map((d,i)=>{const o=(S.dib[d.id]||{}).obs||{};return `<div class="mission"><b>Dibujo ${i+1}</b><h3>${esc(d.t)}</h3></div>
+ <div class="card draw" data-draw="${d.id}"><p style="margin:0">${esc(d.p)}</p>
+ <div class="tools">${PALETTE.map((c,j)=>`<button type="button" class="sw" style="background:${c}" data-c="${c}" aria-label="Color ${j+1}" aria-pressed="${j===0}"></button>`).join('')}</div>
+ <div class="tools"><button class="tb" data-sz="3">Fino</button><button class="tb" data-sz="7" aria-pressed="true">Medio</button><button class="tb" data-sz="16">Grueso</button><button class="tb" data-er>Borrador</button><button class="tb" data-undo>Deshacer</button><button class="tb" data-clr>Borrar todo</button><label class="tb">Subir foto<input type="file" accept="image/*" data-up hidden></label></div>
+ <div class="canvasbox"><canvas width="1000" height="700" aria-label="Lienzo para dibujar: ${esc(d.t)}"></canvas></div>
+ <label class="f">Lo que cuenta ${nm()==='El estudiante'?'el estudiante':esc(nm())} de su dibujo <small style="font-weight:600;color:var(--mu)">(el tutor pregunta: ${esc(d.ask)})</small><textarea data-rel="${d.id}">${esc((S.dib[d.id]||{}).rel||'')}</textarea></label>
+ <details class="tut staff"><summary>Rúbrica del tutor para este dibujo</summary><div class="obs">${DOBS.filter(x=>x.k!=='sol'||d.id==='d3').map(x=>`<label class="f">${x.n}<select data-dob="${d.id}" data-o="${x.k}"><option value="">—</option>${x.o.map(([v,l])=>`<option value="${v}" ${String(o[x.k])===String(v)?'selected':''}>${l}</option>`).join('')}</select></label>`).join('')}</div>
+ <p style="font-size:13px;margin:8px 0 0">Describe lo que ves, sin interpretar. El dibujo es un complemento para abrir conversación, no una prueba diagnóstica.</p></details></div>`}).join('');
+ $$('[data-draw]').forEach(setupCanvas);
+}
+function setupCanvas(box){
+ const id=box.dataset.draw,cv=$('canvas',box),ctx=cv.getContext('2d');
+ let color='#0F172A',size=7,erase=false,down=false,last=null;const hist=[];
+ const white=()=>{ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height)};white();
+ const src=(S.dib[id]||{}).img;
+ if(src&&/^data:image\//.test(src)){const im=new Image();im.onload=()=>ctx.drawImage(im,0,0,cv.width,cv.height);im.src=src}
+ const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+ const snap=()=>{hist.push(ctx.getImageData(0,0,cv.width,cv.height));if(hist.length>25)hist.shift()};
+ const store=()=>{(S.dib[id]=S.dib[id]||{}).img=cv.toDataURL('image/jpeg',.72);save();progress()};
+ cv.addEventListener('pointerdown',e=>{e.preventDefault();down=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}snap();last=pos(e);ctx.fillStyle=erase?'#fff':color;ctx.beginPath();ctx.arc(last[0],last[1],size/2,0,Math.PI*2);ctx.fill()});
+ cv.addEventListener('pointermove',e=>{if(!down)return;const p=pos(e);ctx.strokeStyle=erase?'#fff':color;ctx.lineWidth=erase?size*2.5:size;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(last[0],last[1]);ctx.lineTo(p[0],p[1]);ctx.stroke();last=p});
+ const end=()=>{if(!down)return;down=false;store()};
+ cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);cv.addEventListener('pointerleave',end);
+ box.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.c){color=t.dataset.c;erase=false;$$('.sw',box).forEach(b=>b.setAttribute('aria-pressed',b===t));$('[data-er]',box).setAttribute('aria-pressed',false)}
+  else if(t.dataset.sz){size=+t.dataset.sz;$$('[data-sz]',box).forEach(b=>b.setAttribute('aria-pressed',b===t))}
+  else if(t.hasAttribute('data-er')){erase=!erase;t.setAttribute('aria-pressed',erase)}
+  else if(t.hasAttribute('data-undo')){if(hist.length){ctx.putImageData(hist.pop(),0,0);store()}}
+  else if(t.hasAttribute('data-clr')){if(t.dataset.sure){snap();white();store();t.textContent='Borrar todo';delete t.dataset.sure}else{t.dataset.sure=1;t.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{t.textContent='Borrar todo';delete t.dataset.sure},3000)}}
+ });
+ $('[data-up]',box).addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{snap();white();const k=Math.min(cv.width/im.width,cv.height/im.height),w=im.width*k,h=im.height*k;ctx.drawImage(im,(cv.width-w)/2,(cv.height-h)/2,w,h);store()};im.src=rd.result};rd.readAsDataURL(f)});
+}
+function renderTutor(){
+ let h='';
+ for(const D of DIMS){h+=`<div class="card"><div class="who">Dimensión</div><h3>${D.n}</h3>${TUT.filter(t=>t.d===D.id).map(it=>item('tutor',it,TSC,1,false)).join('')}</div>`}
+ h+=`<div class="card"><div class="who">Desempeño técnico (para recomendar el siguiente curso)</div><h3>Habilidades en Unity</h3>${TEC.map(it=>item('tec',it,ESC,1,false)).join('')}</div>`;
+ h+=`<div class="card"><div class="who">Logros del curso</div><h3>Misiones completadas</h3>${LOG.map(l=>`<label class="chk"><input type="checkbox" data-log="${l.id}" ${S.log[l.id]?'checked':''}>${l.t}</label>`).join('')}
+ <label class="f" style="max-width:240px;margin-top:10px">Clases asistidas (de 6)<input type="number" min="0" max="6" data-f="asist" value="${esc(S.datos.asist??'')}"></label></div>`;
+ h+=`<div class="card"><h3>Mensaje del tutor para la familia</h3><p class="lead" style="margin-bottom:6px">Una anécdota concreta del curso vale más que un adjetivo. Por ejemplo: «En la Clase 4 diseñó un camino secreto lleno de monedas y se lo enseñó a todo el grupo».</p><textarea data-com style="min-height:110px">${esc(S.comentario)}</textarea></div>`;
+ $('#tutorForm').innerHTML=h;
+}
+function renderPat(){
+ $('#patForm').innerHTML=PAT.map(G=>`<div class="card"><div class="who">Área</div><h3>${G.n}</h3>${G.items.map(([id,t])=>item('pat',{id,t},PSC,0,false)).join('')}</div>`).join('')+
+ `<div class="card"><h3>Confirmaciones</h3>
+ <label class="chk"><input type="checkbox" data-conf="p3">Observé estos patrones en al menos 3 clases distintas y en distintos momentos de la clase.</label>
+ <label class="chk"><input type="checkbox" data-conf="pcoord">Revisé estas observaciones con la coordinación académica.</label>
+ <label class="chk"><input type="checkbox" data-conf="pinc">Incluir la observación en el informe para la familia.</label></div>`;
+ $$('[data-conf]').forEach(c=>c.checked=!!S.conf[c.dataset.conf]);
+}
+
+/* ======================= CÁLCULO ======================= */
+const lc=s=>s.charAt(0).toLowerCase()+s.slice(1);
+const mean=a=>{a=a.filter(x=>x!=null&&!isNaN(x));return a.length?a.reduce((p,c)=>p+c,0)/a.length:null};
+const colorOf=p=>p==null?null:p>=70?'v':p>=50?'a':'n';
+const RANK={v:0,a:1,n:2};
+const worst=(...c)=>c.filter(Boolean).sort((x,y)=>RANK[y]-RANK[x])[0]||null;
+const EMOL={alegria:'alegría',calma:'calma',tristeza:'tristeza',enojo:'enojo',miedo:'miedo'};
+function compute(){
+ const mod={AUT:0,FRU:0,EMO:0,SOC:0,MOT:0,ATE:0},dnotes=[];
+ for(const d of DRAW){const o=(S.dib[d.id]||{}).obs||{};
+  if(o.comp){mod.ATE+=(o.comp-2.5)*.04;mod.MOT+=(o.comp-2.5)*.04}
+  if(o.emo==='alegria'||o.emo==='calma')mod[d.dim]+=.05;
+  if(['tristeza','enojo','miedo'].includes(o.emo)){mod[d.dim]-=.05;dnotes.push(`En «${d.t}» la emoción predominante es ${EMOL[o.emo]}. Conversa con el estudiante sobre su dibujo antes de sacar conclusiones.`)}
+  if(d.id==='d3'&&o.sol==='si')mod.FRU+=.1;
+  if(d.id==='d3'&&o.sol==='no'){mod.FRU-=.05;dnotes.push('En la historieta «Cuando algo me sale mal…» no aparece una solución o ayuda. Puede ser útil trabajar estrategias ante la frustración.')}
+  if((d.id==='d1'||d.id==='d4')&&(o.pers==='una'||o.pers==='varias'))mod.SOC+=.05;
+  if(d.id==='d1'&&o.fig==='peq')dnotes.push('En «Yo, creando mi videojuego» la figura propia es muy pequeña. Es solo un dato para conversar; no basta para interpretar nada por sí solo.');
+ }
+ for(const k in mod)mod[k]=Math.max(-.25,Math.min(.25,mod[k]));
+ const dims={};
+ for(const D of DIMS){
+  const kid=mean(KID.filter(i=>i.d===D.id).map(i=>S.nino[i.id]==null?null:(i.r?5-S.nino[i.id]:S.nino[i.id])));
+  const tut=mean(TUT.filter(i=>i.d===D.id).map(i=>S.tutor[i.id]));
+  const base=kid!=null&&tut!=null?.4*kid+.6*tut:(kid??tut);
+  const val=base==null?null:Math.max(1,Math.min(4,base+mod[D.id]));
+  const pct=val==null?null:Math.round((val-1)/3*100);
+  dims[D.id]={...D,kid,tut,pct,col:colorOf(pct)};
+ }
+ const avail=DIMS.map(D=>dims[D.id]).filter(x=>x.pct!=null);
+ const gp=avail.length?Math.round(mean(avail.map(x=>x.pct))):null;
+ const wbA=WB.filter(w=>S.wb[w.id]!=null&&w.alert(S.wb[w.id]));
+ let gc=worst(colorOf(gp),wbA.length>=2?'n':wbA.length===1?'a':null,avail.some(x=>x.pct<35)?'a':null);
+ const sorted=[...avail].sort((a,b)=>b.pct-a.pct);
+ const strong=sorted.filter(x=>x.pct>=70).slice(0,2);const strengths=strong.length?strong:sorted.slice(0,2);
+ const weak=[...sorted].reverse().filter(x=>x.pct<70&&!strengths.includes(x)).slice(0,2);
+ const growth=weak.length?weak:sorted.length>2?[sorted[sorted.length-1]]:[];
+ const disc=avail.filter(x=>x.kid!=null&&x.tut!=null&&Math.abs(x.kid-x.tut)>1).map(x=>`${x.n}: el estudiante se percibe ${x.kid>x.tut?'mejor':'con más dificultad'} de lo que se observa en clase (autorreporte ${x.kid.toFixed(1)} frente a tutor ${x.tut.toFixed(1)}, en escala de 1 a 4).`);
+ const pat=PAT.map(G=>{const v=G.items.map(([id])=>S.pat[id]??0);const freq=v.filter(x=>x>=2).length;const m=mean(v);return{...G,freq,m,flag:freq>=Math.ceil(G.items.length/2)&&m>=1.5,answered:G.items.filter(([id])=>S.pat[id]!=null).length}});
+ // cursos
+ const age=+S.datos.edad||0,T=k=>S.tec[k]||0,P=k=>dims[k].pct??50,nlog=LOG.filter(l=>S.log[l.id]).length,dc=mean(DRAW.map(d=>((S.dib[d.id]||{}).obs||{}).comp||null))||0;
+ const FIT={
+  unity2:[[T('csharp')>=3,3,'comprende y modifica scripts en C#'],[T('editor')>=3,2,'maneja el editor de Unity con autonomía'],[nlog>=5,2,'completó casi todas las misiones del curso'],[age>=10,1,'']],
+  roblox:[[P('SOC')>=65,2,'disfruta crear con otros'],[age>=8&&age<=14,1,''],[P('MOT')>=65,1,'']],
+  minecraft:[[age>0&&age<=11,2,''],[dc>=3,1,'muestra mucha creatividad en sus dibujos']],
+  codeorg:[[age>0&&age<=9,3,'está en una edad ideal para afianzar la lógica de programación'],[T('logica')>0&&T('logica')<=2,2,'se beneficiará de reforzar la lógica con bases firmes'],[T('lectura')>0&&T('lectura')<=2,1,'aprovechará retos visuales que exigen menos lectura']],
+  python:[[T('logica')>=3,2,'tiene muy buen pensamiento lógico'],[T('lectura')>=3,2,'lee y escribe con fluidez'],[age>=11,1,''],[P('ATE')>=65,1,'']],
+  ai:[[P('MOT')>=65,2,'muestra gran curiosidad por cómo funcionan las cosas'],[T('logica')>=3,1,''],[age>=11,1,'']],
+  cyber:[[age>=12,2,''],[T('logica')>=3,1,''],[P('ATE')>=65,1,'']]
+ };
+ const rec=COURSES.map(c=>{const i=S.int[c.id]||0;const f=FIT[c.id].filter(x=>x[0]);const why=[];if(i===3)why.push(`siente entusiasmo por «${lc(c.k)}»`);else if(i===2)why.push(`muestra interés por «${lc(c.k)}»`);f.forEach(x=>x[2]&&why.push(x[2]));return{...c,score:i*3+f.reduce((a,x)=>a+x[1],0),why}}).sort((a,b)=>b.score-a.score);
+ if(age>0&&age<10){const cy=rec.find(r=>r.id==='cyber');cy.score-=3}
+ rec.sort((a,b)=>b.score-a.score);
+ const top=S.override?rec.find(r=>r.id===S.override):rec[0];const alt=rec.find(r=>r.id!==top.id);
+ return{dims,gp,gc,wbA,strengths,growth,disc,dnotes,pat,rec,top,alt,nlog,profile:sorted[0]?sorted[0].prof:null,profile2:sorted[1]&&sorted[1].pct>=60?sorted[1].prof:null};
+}
+
+/* ======================= INFORME ======================= */
+function renderReport(){
+ const R=compute(),n=nm(),E=(k,txt)=>`<p class="ed" contenteditable="true" data-edit="${k}">${esc(S.edits[k]??txt)}</p>`;
+ // panel tutor
+ const answered=Object.keys(S.nino).length,tAns=Object.keys(S.tutor).length,dAns=DRAW.filter(d=>(S.dib[d.id]||{}).img).length;
+ let p=`<div class="who">Solo para el tutor · no se imprime</div><h3>Revisión antes de entregar</h3>
+ <p style="margin:4px 0">Autorreporte ${answered}/${KID.length} · Bienestar ${Object.keys(S.wb).length}/${WB.length} · Intereses ${Object.keys(S.int).length}/${COURSES.length} · Observación ${tAns}/${TUT.length} · Dibujos ${dAns}/${DRAW.length}</p>`;
+ if(R.wbA.length){p+=`<div class="alert"><b>Prioridad: conversa con la coordinación antes de entregar este informe.</b><br>En la sección «Cómo me siento» el estudiante respondió:<ul>${R.wbA.map(w=>`<li>«${esc(w.t)}» → ${esc(KSC[S.wb[w.id]-1])}</li>`).join('')}</ul>Sigue la ruta de bienestar de Nuvika descrita en el protocolo. Si hay señales de riesgo para su integridad, no esperes a la entrega del informe.
+ <label class="chk"><input type="checkbox" data-conf="wbinc" ${S.conf.wbinc?'checked':''}>Ya lo hablamos con coordinación: incluir un párrafo cuidadoso sobre bienestar en el informe.</label></div>`}
+ p+=`<table><thead><tr><th>Dimensión</th><th>Estudiante</th><th>Tutor</th><th>Resultado</th></tr></thead><tbody>${DIMS.map(D=>{const d=R.dims[D.id];return `<tr><td>${D.n}</td><td class="n">${d.kid==null?'—':d.kid.toFixed(1)}</td><td class="n">${d.tut==null?'—':d.tut.toFixed(1)}</td><td class="n">${d.pct==null?'—':d.pct+' · '+COL[d.col].n}</td></tr>`}).join('')}</tbody></table>`;
+ if(R.disc.length)p+=`<p style="margin:10px 0 4px"><b>Diferencias entre la percepción del estudiante y la del tutor</b></p><ul>${R.disc.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+ if(R.dnotes.length)p+=`<p style="margin:10px 0 4px"><b>Notas de los dibujos</b></p><ul>${R.dnotes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+ const fl=R.pat.filter(x=>x.flag);
+ p+=`<p style="margin:10px 0 4px"><b>Patrones de aprendizaje</b></p>${R.pat.map(x=>`<div>${x.n}: ${x.freq} de ${x.items.length} conductas frecuentes · promedio ${x.m.toFixed(1)} de 3 · ${x.flag?'<b style="color:var(--co)">supera el umbral</b>':'no supera el umbral'}</div>`).join('')}`;
+ if(fl.length&&!(S.conf.p3&&S.conf.pcoord&&S.conf.pinc))p+=`<div class="note" style="margin-top:8px">Hay patrones que superan el umbral, pero el informe no los incluirá hasta que marques las tres confirmaciones en la pestaña 5.</div>`;
+ p+=`<p style="margin:12px 0 4px"><b>Curso sugerido por puntaje</b>: ${R.rec.slice(0,3).map(r=>`${esc(r.n)} (${r.score})`).join(' · ')}</p>
+ <label class="f" style="max-width:360px">Curso a recomendar<select data-ov><option value="">Automático: ${esc(R.rec[0].n)}</option>${COURSES.map(c=>`<option value="${c.id}" ${S.override===c.id?'selected':''}>${esc(c.n)}</option>`).join('')}</select></label>`;
+ $('#panel').innerHTML=p;
+
+ // informe familia
+ const gc=R.gc||'a',G=COL[gc],light=['n','a','v'].map(k=>`<i style="${k===gc?`background:${COL[k].c};box-shadow:0 0 14px ${COL[k].c}`:''}"></i>`).join('');
+ const prof=R.profile?`Su perfil en el curso es «${R.profile[0]}»: ${R.profile[1]}${R.profile2?`, y además ${R.profile2[1]}`:''}.`:'';
+ const resumen=`Durante el curso ${S.datos.curso||CURSO}, ${n} mostró una actitud ${ACT[gc]}. ${prof}${R.growth[0]?` Un aspecto en el que puede seguir creciendo es ${R.growth[0].n.toLowerCase()}.`:''}`;
+ const d=S.datos;
+ let h=`<div class="rhead"><div><div style="font-weight:900;color:#0284C7;font-size:13px;letter-spacing:.04em">NUVIKA GAME STUDIO · INFORME PARA LA FAMILIA</div><h2>${esc(d.nombre||'Nombre del estudiante')}</h2></div>
+ <div class="meta">${d.edad?esc(d.edad)+' años · ':''}${d.grado?'Grado '+esc(d.grado)+' · ':''}${esc(d.curso||CURSO)}<br>Tutor(a): ${esc(d.tutor||'—')} · ${esc(d.fecha||'')}${d.acudiente?'<br>Para: '+esc(d.acudiente):''}</div></div>`;
+ h+=`<div class="sem" style="background:${G.bg}"><div class="light" aria-hidden="true">${light}</div><div><div class="lbl">Indicador socioemocional · ${G.n}</div><div class="big">${G.g}</div>${E('resumen',resumen)}</div></div>`;
+ h+=`<h3>Así vivió el curso</h3><div class="bars">${DIMS.map(D=>{const x=R.dims[D.id];if(x.pct==null)return '';const c=COL[x.col];return `<div class="b"><span>${D.n}</span><div class="t"><span style="width:${Math.max(6,x.pct)}%;background:${c.c}"></span></div><span class="c" style="color:${x.col==='a'?'#92400E':c.c}">${c.l}</span></div>`}).join('')}</div>`;
+ h+=`<div class="two" style="margin-top:14px"><div class="box" style="background:#DCFCE7"><b>Sus fortalezas</b>${R.strengths.map((x,i)=>E('f'+i,fill(x.fuerte))).join('')||'<p>—</p>'}</div>
+ <div class="box" style="background:#FFF4D6"><b>Para seguir creciendo</b>${R.growth.map((x,i)=>E('g'+i,fill(x.crecer))+`<p class="tip ed" contenteditable="true" data-edit="tip${i}"><b>En casa:</b> ${esc(S.edits['tip'+i]??x.tip)}</p>`).join('')||'<p>—</p>'}</div></div>`;
+ const dibs=DRAW.filter(x=>{const im=(S.dib[x.id]||{}).img;return im&&/^data:image\//.test(im)});
+ if(dibs.length)h+=`<h3>Sus dibujos</h3><div class="draws">${dibs.map(x=>{const r=(S.dib[x.id]||{}).rel;return `<figure><img src="${S.dib[x.id].img}" alt="${esc(x.t)}"><figcaption><b>${esc(x.t)}</b>${r?`<br>«${esc(r)}»`:''}</figcaption></figure>`}).join('')}</div>`;
+ const ab=[['gusto','Lo que más le gustó'],['dificil','Lo más difícil'],['juego','Si su juego hablara, diría']].filter(([k])=>S.ab[k]);
+ if(ab.length)h+=`<h3>En sus propias palabras</h3>${ab.map(([k,l])=>`<p style="margin:4px 0"><b>${l}:</b> «${esc(S.ab[k])}»</p>`).join('')}`;
+ h+=`<h3>Logros en Unity</h3><div class="chips">${LOG.map(l=>`<span style="background:${S.log[l.id]?'#DCFCE7':'#F1F5F9'};color:${S.log[l.id]?'#065F46':'#64748B'}">${S.log[l.id]?'✓ ':''}${esc(l.t)}</span>`).join('')}</div>${d.asist!==undefined&&d.asist!==''?`<p style="font-size:14px;margin:8px 0 0">Asistencia: ${esc(d.asist)} de 6 clases.</p>`:''}`;
+ const top=R.top,alt=R.alt;
+ const why=top.why.length?`Lo recomendamos porque ${n} ${top.why.slice(0,3).join(', ')}.`.replace(/, ([^,]*)\.$/,' y $1.'):'';
+ h+=`<h3>Próximo paso recomendado</h3><div class="rec"><div class="nm">${esc(top.n)}</div>${E('rec',top.d+' '+why)}<p style="font-size:14px;margin:6px 0 0">También podría disfrutar: <b>${esc(alt.n)}</b>, ${esc(alt.d.charAt(0).toLowerCase()+alt.d.slice(1))}</p></div>`;
+ if(fl.length&&S.conf.p3&&S.conf.pcoord&&S.conf.pinc){
+  const profs=[...new Set(fl.map(x=>x.prof))].join(' o ');
+  h+=`<h3>Una observación con cariño</h3><div class="soft">${fl.map((x,i)=>E('pat'+i,fill(x.txt))).join('')}${E('patc',fill(`Esto no es un diagnóstico ni una etiqueta: cada cerebro aprende y procesa el mundo de una manera distinta, y muchas de esas formas vienen acompañadas de grandes talentos. Si ustedes también lo han notado en casa o en el colegio, podría ser valioso conversarlo con ${profs}, quien puede ofrecer una mirada completa. Mientras tanto, en Nuvika seguiremos adaptando las clases para que {n} aprenda a su ritmo y con su propio estilo.`))}</div>`;
+ }
+ if(R.wbA.length&&S.conf.wbinc){
+  const l=R.wbA.map(w=>w.soft);const list=l.length>1?l.slice(0,-1).join(', ')+' y '+l[l.length-1]:l[0];
+  h+=`<h3>Sobre su bienestar</h3><div class="soft" style="background:#FFF0EB">${E('wb',`En sus respuestas, ${n} compartió que ${list}. Se los contamos con cariño y discreción, para que puedan abrir una conversación tranquila en casa. Si lo consideran útil, el equipo de Nuvika está disponible para conversar y orientarles hacia el apoyo adecuado.`)}</div>`;
+ }
+ if(S.comentario)h+=`<h3>Mensaje de su tutor(a)</h3>${E('com',S.comentario)}`;
+ h+=`<p class="disc">Este informe es una herramienta pedagógica basada en la observación del tutor durante el curso, en las respuestas de ${esc(n)} y en sus dibujos. No es una evaluación psicológica ni clínica, y no reemplaza la valoración de un profesional de la salud. La información es confidencial y se comparte solo con la familia del estudiante.</p>`;
+ $('#report').innerHTML=h;
+}
+
+/* ======================= NAVEGACIÓN Y EVENTOS ======================= */
+function progress(){
+ $('#pg-nino').textContent=`${Object.keys(S.nino).length+Object.keys(S.wb).length+Object.keys(S.int).length}/${KID.length+WB.length+COURSES.length}`;
+ $('#pg-dib').textContent=`${DRAW.filter(d=>(S.dib[d.id]||{}).img).length}/${DRAW.length}`;
+ $('#pg-tut').textContent=`${Object.keys(S.tutor).length}/${TUT.length}`;
+}
+function show(tab){
+ $$('section.tab').forEach(s=>s.classList.toggle('on',s.id==='t-'+tab));
+ $$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));
+ if(tab==='informe')renderReport();
+ try{localStorage.setItem(KEY+'_tab',tab)}catch(e){}
+ window.scrollTo({top:0});
+}
+function renderAll(){renderDatos();renderKid();renderDraw();renderTutor();renderPat();progress()}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.tab)});
+document.addEventListener('click',e=>{
+ const o=e.target.closest('.opt[data-g]');
+ if(o){S[o.dataset.g][o.dataset.k]=+o.dataset.v;$$('.opt',o.parentElement).forEach(b=>b.setAttribute('aria-pressed',b===o));save();progress();return}
+ const op=e.target.closest('[data-open]');if(op){S=fix(db.students[op.dataset.open]);db.current=S.id;save();renderAll();toast('Estudiante abierto');return}
+ const dl=e.target.closest('[data-del]');
+ if(dl){if(!dl.dataset.sure){dl.dataset.sure=1;dl.textContent='¿Eliminar? Toca otra vez';setTimeout(()=>{if(dl.isConnected){dl.textContent='Eliminar';delete dl.dataset.sure}},3000);return}
+  delete db.students[dl.dataset.del];if(dl.dataset.del===S.id){S=blank();db.students[S.id]=S}save();renderAll();toast('Estudiante eliminado');}
+});
+document.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.dataset.f){S.datos[t.dataset.f]=t.value;save()}
+ else if(t.dataset.ab){S.ab[t.dataset.ab]=t.value;save()}
+ else if(t.dataset.rel){(S.dib[t.dataset.rel]=S.dib[t.dataset.rel]||{}).rel=t.value;save()}
+ else if(t.hasAttribute('data-com')){S.comentario=t.value;save()}
+ else if(t.dataset.edit){S.edits[t.dataset.edit]=t.innerText.replace(/^En casa:\s*/,'');save()}
+});
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.dataset.dob){const x=S.dib[t.dataset.dob]=S.dib[t.dataset.dob]||{};x.obs=x.obs||{};const v=t.value;x.obs[t.dataset.o]=v===''?undefined:(isNaN(+v)?v:+v);save()}
+ else if(t.dataset.log){S.log[t.dataset.log]=t.checked;save()}
+ else if(t.dataset.conf){S.conf[t.dataset.conf]=t.checked;save();if($('#t-informe').classList.contains('on'))renderReport()}
+ else if(t.hasAttribute('data-ov')){S.override=t.value;save();renderReport()}
+ else if(t.dataset.f==='nombre'){renderDraw()}
+});
+$('#newStudent').onclick=()=>{S=blank();db.students[S.id]=S;save();renderAll();show('datos');toast('Nuevo estudiante creado')};
+const slug=s=>(s||'estudiante').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/gi,'_').toLowerCase();
+function download(name,text,type){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}catch(e){toast('Este visor no permite descargas. Abre el index.html del repositorio en tu navegador.')}}
+$('#exportJson').onclick=()=>download(`nuvika_${slug(S.datos.nombre)}_${S.datos.fecha||''}.json`,JSON.stringify(S),'application/json');
+$('#importJson').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const o=JSON.parse(rd.result);if(!o||typeof o!=='object'||!o.datos)throw 0;fix(o);if(!o.id)o.id=blank().id;db.students[o.id]=o;S=o;save();renderAll();toast('Estudiante importado')}catch(_){toast('El archivo no es una evaluación válida')}};rd.readAsText(f);e.target.value=''};
+$('#exportCsv').onclick=()=>{const cur=S;const rows=[['Nombre','Edad','Fecha','Tutor','Indicador','Puntaje global',...DIMS.map(D=>D.n),'Perfil','Curso recomendado','Alertas bienestar','Patrones sobre umbral']];
+ for(const id in db.students){S=fix(db.students[id]);const R=compute();rows.push([S.datos.nombre||'',S.datos.edad||'',S.datos.fecha||'',S.datos.tutor||'',R.gc?COL[R.gc].n:'',R.gp??'',...DIMS.map(D=>R.dims[D.id].pct??''),R.profile?R.profile[0]:'',R.top.n,R.wbA.length,R.pat.filter(x=>x.flag).map(x=>x.n).join(' | ')])}
+ S=cur;download('nuvika_resumen_grupo.csv','﻿'+rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(';')).join('\n'),'text/csv')};
+$('#printBtn').onclick=()=>{try{window.print()}catch(e){}setTimeout(()=>toast('Si no se abrió el diálogo de impresión, abre el index.html del repositorio en Chrome o Edge.'),600)};
+$('#copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText($('#report').innerText);toast('Texto del informe copiado')}catch(e){toast('No se pudo copiar en este visor')}};
+$('#resetEd').onclick=()=>{S.edits={};save();renderReport();toast('Textos restablecidos')};
+$('#toKid').onclick=()=>{document.body.classList.add('kidmode');$$('.kidbar').forEach(k=>k.style.display='');show('nino')};
+$('#toStaff').onclick=()=>{document.body.classList.remove('kidmode');$$('header .kidbar').forEach(k=>k.style.display='none');show('datos')};
+
+renderAll();
+let start='datos';try{start=localStorage.getItem(KEY+'_tab')||'datos'}catch(e){}
+show(start);
+}
+</script>
+</body>
+</html>

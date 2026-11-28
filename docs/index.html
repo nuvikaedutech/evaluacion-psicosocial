@@ -180,11 +180,12 @@ const slug=s=>(s||'estudiante').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(
 function downloadCopy(){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download=`nuvika_${slug(S.datos.nombre)}_${S.datos.fecha}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);return true}catch(e){return false}}
 async function send(){
  const b=$('#send');b.disabled=true;b.textContent='Enviando…';S.enviadoEn=new Date().toISOString();
- let ok=false;
- if(ENDPOINT){try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(S)});ok=true}catch(e){ok=false}}
+ let ok=false,why='';
+ if(ENDPOINT){try{const r=await fetch(ENDPOINT,{method:'POST',body:JSON.stringify(S)});const j=await r.json();ok=!!(j&&j.ok);if(!ok)why=(j&&j.error)||'respuesta inesperada'}catch(e){ok=false;why='sin conexión con el receptor ('+(e&&e.message||e)+')'}}
+ else why='receptor no configurado';
  if(ok){S.enviado=true;try{localStorage.removeItem(KEY)}catch(e){}renderFin();$('#prev').style.visibility='hidden';return}
  const dl=downloadCopy();
- $('#sendmsg').innerHTML=`<div class="${dl?'ok':'err'}" style="margin-top:14px">${dl?`<b>No pudimos enviarlo directamente, así que intentamos descargar un archivo con tus respuestas</b> (su nombre empieza por «nuvika_»). Búscalo en tu carpeta de Descargas y envíaselo a tu profe por WhatsApp o por correo.<br><br>Si no aparece ningún archivo, no cierres esta página y avísale a tu profe. Tus respuestas siguen guardadas en este navegador.`:'No pudimos enviar ni descargar tus respuestas. No cierres esta página y avísale a tu profe: tus respuestas siguen guardadas en este navegador.'}</div>`;
+ $('#sendmsg').innerHTML=`<div class="${dl?'ok':'err'}" style="margin-top:14px">${dl?`<b>No pudimos enviarlo directamente, así que intentamos descargar un archivo con tus respuestas</b> (su nombre empieza por «nuvika_»). Búscalo en tu carpeta de Descargas y envíaselo a tu profe por WhatsApp o por correo.<br><br>Si no aparece ningún archivo, no cierres esta página y avísale a tu profe. Tus respuestas siguen guardadas en este navegador.`:'No pudimos enviar ni descargar tus respuestas. No cierres esta página y avísale a tu profe: tus respuestas siguen guardadas en este navegador.'}<p style="font-size:13px;opacity:.75;margin:10px 0 0">Detalle para tu profe: ${esc(why)}</p></div>`;
  b.disabled=false;b.textContent='Descargar otra vez';b.id='send';
 }
 /* eventos */

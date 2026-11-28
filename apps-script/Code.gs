@@ -43,6 +43,20 @@ function doPost(e) {
   }
 }
 
+/**
+ * Ejecuta esta función desde el editor (botón ▶ Ejecutar) para comprobar
+ * permisos y carpeta. Crea un envío de prueba y muestra el resultado en el registro.
+ */
+function probar() {
+  const prueba = {
+    origen: 'estudiante',
+    datos: { nombre: 'Prueba desde el editor', edad: '10', tutor: 'Coordinación', fecha: new Date().toISOString().slice(0, 10) },
+    nino: { a1: 3 }, wb: {}, int: {}, ab: {}, dib: {}
+  };
+  const r = doPost({ postData: { contents: JSON.stringify(prueba) } });
+  Logger.log(r.getContent());
+}
+
 function doGet() {
   return ContentService.createTextOutput('Receptor de bitácoras Nuvika activo.');
 }

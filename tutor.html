@@ -28,8 +28,8 @@ header.app .in{max-width:920px;margin:0 auto}
 .brand{font-weight:900;letter-spacing:.04em;font-size:15px;opacity:.9}
 h1{font-size:clamp(26px,4.5vw,40px);line-height:1.08;margin:4px 0 6px;text-wrap:balance;font-weight:900}
 header.app p{margin:0 0 14px;max-width:62ch;opacity:.95}
-nav.tabs{display:flex;gap:6px;overflow-x:auto;padding-top:6px;scrollbar-width:none}
-nav.tabs button{flex:none;border:0;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-weight:800;padding:11px 16px;border-radius:14px 14px 0 0;cursor:pointer;min-height:44px}
+nav.tabs{display:flex;flex-wrap:wrap;gap:6px;padding-top:6px}
+nav.tabs button{flex:0 1 auto;border:0;background:rgba(255,255,255,.16);color:#fff;font:inherit;font-size:15px;font-weight:800;padding:10px 12px;border-radius:14px 14px 0 0;cursor:pointer;min-height:44px}
 nav.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 nav.tabs .pg{font-size:12px;font-weight:700;opacity:.8;margin-left:6px}
 section.tab{display:none}section.tab.on{display:block}
@@ -126,8 +126,8 @@ body.kidmode nav.tabs button[data-staff]{display:none}body.kidmode .staff{displa
    <button data-tab="datos" data-staff role="tab">1 · Datos</button>
    <button data-tab="nino" role="tab">2 · Mis respuestas<span class="pg" id="pg-nino"></span></button>
    <button data-tab="dibujos" role="tab">3 · Mis dibujos<span class="pg" id="pg-dib"></span></button>
-   <button data-tab="tutor" data-staff role="tab">4 · Observación tutor<span class="pg" id="pg-tut"></span></button>
-   <button data-tab="patrones" data-staff role="tab">5 · Patrones de aprendizaje</button>
+   <button data-tab="tutor" data-staff role="tab">4 · Observación<span class="pg" id="pg-tut"></span></button>
+   <button data-tab="patrones" data-staff role="tab">5 · Patrones</button>
    <button data-tab="informe" data-staff role="tab">6 · Informe</button>
   </nav>
  </div>

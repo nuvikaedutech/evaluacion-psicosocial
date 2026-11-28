@@ -184,7 +184,7 @@ async function send(){
  if(ENDPOINT){try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(S)});ok=true}catch(e){ok=false}}
  if(ok){S.enviado=true;try{localStorage.removeItem(KEY)}catch(e){}renderFin();$('#prev').style.visibility='hidden';return}
  const dl=downloadCopy();
- $('#sendmsg').innerHTML=`<div class="${dl?'ok':'err'}" style="margin-top:14px">${dl?`<b>Se descargó un archivo con tus respuestas</b> (empieza por «nuvika_»). Envíaselo a tu profe por WhatsApp o por correo. Si no sabes cómo, pídele ayuda a un adulto en casa.`:'No pudimos guardar el archivo. Pídele ayuda a tu profe.'}</div>`;
+ $('#sendmsg').innerHTML=`<div class="${dl?'ok':'err'}" style="margin-top:14px">${dl?`<b>No pudimos enviarlo directamente, así que intentamos descargar un archivo con tus respuestas</b> (su nombre empieza por «nuvika_»). Búscalo en tu carpeta de Descargas y envíaselo a tu profe por WhatsApp o por correo.<br><br>Si no aparece ningún archivo, no cierres esta página y avísale a tu profe. Tus respuestas siguen guardadas en este navegador.`:'No pudimos enviar ni descargar tus respuestas. No cierres esta página y avísale a tu profe: tus respuestas siguen guardadas en este navegador.'}</div>`;
  b.disabled=false;b.textContent='Descargar otra vez';b.id='send';
 }
 /* eventos */

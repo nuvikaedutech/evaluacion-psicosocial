@@ -7,7 +7,7 @@
 
 // 1. Crea en Drive una carpeta privada (por ejemplo «Evaluaciones psicosociales – respuestas»).
 // 2. Copia su ID (lo que va después de /folders/ en la dirección) y pégalo aquí:
-const FOLDER_ID = 'PEGA_AQUI_EL_ID_DE_LA_CARPETA';
+const FOLDER_ID = '1odGivZbx8bnZtqOgTL9K6Dydewefvp0a'; // Evaluaciones psicosociales – respuestas (privado)
 
 const MAX_BYTES = 8 * 1024 * 1024; // límite de seguridad por envío (8 MB)
 const HOJA = 'Registro de evaluaciones';

@@ -3,138 +3,173 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mi bitácora de constructor · Nuvika</title>
+<title>Mi primera misión · Nuvika</title>
 <meta name="robots" content="noindex">
+<link rel="icon" href="img/icono.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: cálida, sencilla, para niños de 8 a 14 años.
-   IDEA: la bitácora de misiones de Parkour 3D, una misión a la vez.
-   PICTURE: caritas grandes, lienzo de dibujo y una barra de progreso de misiones.
-   COLOUR and TYPE: turquesa Nuvika, ámbar para avanzar, Nunito redondeada.
-   LAYOUT: una columna de 820px, un paso por pantalla, botones grandes abajo. */
-:root{color-scheme:light dark;--bg:light-dark(#F4F8FB,#0B1220);--card:light-dark(#FFFFFF,#111A2E);--ink:light-dark(#0F172A,#E7EEF8);--mu:light-dark(#475569,#9FB0C8);--li:light-dark(#E2E8F0,#26344F);--tq:light-dark(#0284C7,#38BDF8);--tq2:light-dark(#E0F2FE,#0C2A40);--am:#FBBF24;--am2:light-dark(#FFF4D6,#3A2E0A);--co:#EF645B;--co2:light-dark(#FFF0EB,#3D1A17);--ve2:light-dark(#DCFCE7,#0D3324)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: cálida y juguetona, para niños de 8 a 14 años que acaban de vivir su clase demo.
+   IDEA: la bitácora de misión de un constructor Nuvika, guiada por Cuny, la mascota de Unity.
+   PICTURE: banda degradada morado→azul del logo, con la mascota de cada paso y su globo de diálogo.
+   COLOUR and TYPE: morado #8E2DF6 → azul #058FFE, tinta marino #101243, lavanda de fondo; Fredoka redondeada + Nunito.
+   LAYOUT: barra blanca con logo, banda de paso, una columna de 780px, botones grandes abajo. */
+:root{color-scheme:light;--navy:#101243;--pur:#8E2DF6;--blu:#058FFE;--ind:#4004BE;--grad:linear-gradient(120deg,#8E2DF6 0%,#5B3CF5 50%,#058FFE 100%);
+--bg:#F6F4FF;--card:#FFFFFF;--line:#E6E1FB;--mu:#5B5F86;--soft:#EFEAFF;--sun:#FFC83D;--sun2:#FFF6DA;--rose:#FF5C8A;--rose2:#FFEAF1;--ok:#12B886;--ok2:#E3FAF2}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,"Segoe UI",Arial,sans-serif;overflow-x:clip}
-header{background:#0284C7;color:#fff;padding:20px max(4vw,14px) 18px}
-header .in,.wrap{max-width:820px;margin:0 auto}
-.brand{font-weight:900;letter-spacing:.04em;font-size:14px;opacity:.9}
-h1{font-size:clamp(26px,5vw,38px);line-height:1.08;margin:4px 0 12px;font-weight:900;text-wrap:balance}
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.steps span{height:8px;border-radius:8px;background:rgba(255,255,255,.3)}.steps span.on{background:#FBBF24}
-.steplbl{font-size:14px;font-weight:700;margin-top:8px;opacity:.95}
-.wrap{padding:20px max(4vw,14px) 90px}
-h2{font-size:clamp(22px,4vw,30px);line-height:1.12;margin:6px 0 6px;font-weight:900;text-wrap:balance}
-.lead{color:var(--mu);margin:0 0 16px}
-.card{background:var(--card);border:1px solid var(--li);border-radius:20px;padding:18px;margin:14px 0}
+body{margin:0;background:var(--bg);color:var(--navy);font:17px/1.55 Nunito,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.fred{font-family:Fredoka,Nunito,"Segoe UI",sans-serif;font-weight:600;letter-spacing:-.01em}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .in{max-width:900px;margin:0 auto;padding:10px max(4vw,14px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top img{height:34px;width:auto;display:block}
+.tag{font-size:13px;font-weight:800;color:var(--ind);background:var(--soft);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.hero{background:var(--grad);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-80px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero .in{max-width:900px;margin:0 auto;padding:18px max(4vw,14px) 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;align-items:end;position:relative;z-index:1}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.03em;opacity:.9}
+.hero h1{font-size:clamp(28px,5vw,42px);line-height:1.05;margin:4px 0 10px}
+.bubble{background:#fff;color:var(--navy);border-radius:18px;padding:10px 14px;font-weight:700;font-size:15px;max-width:44ch;position:relative;margin-bottom:16px;box-shadow:0 6px 18px rgba(16,18,67,.18)}
+.bubble::after{content:"";position:absolute;right:-9px;bottom:16px;border:9px solid transparent;border-left-color:#fff;border-right:0}
+.mascot{height:clamp(120px,22vw,170px);width:auto;display:block;filter:drop-shadow(0 10px 14px rgba(16,18,67,.25));transform-origin:bottom center}
+.bar{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:0 0 14px}
+.bar span{height:8px;border-radius:8px;background:rgba(255,255,255,.28)}.bar span.on{background:var(--sun)}
+.steplbl{grid-column:1/-1;font-size:14px;font-weight:800;margin:-6px 0 14px;opacity:.95}
+.wrap{max-width:780px;margin:0 auto;padding:18px max(4vw,14px) 90px}
 .page{display:none}.page.on{display:block}
-label.f{display:block;font-weight:700;font-size:15px}
-input[type=text],input[type=number],textarea{width:100%;font:inherit;font-size:17px;padding:11px 13px;border:1.5px solid var(--li);border-radius:12px;background:var(--bg);color:var(--ink);margin-top:4px;min-height:46px}
-textarea{min-height:90px;resize:vertical}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px 16px}
-:focus-visible{outline:3px solid var(--am);outline-offset:2px}
-.item{padding:16px 0;border-top:1px solid var(--li)}.item:first-child{border-top:0;padding-top:4px}
+h2{font-size:clamp(22px,4vw,28px);line-height:1.12;margin:18px 0 4px}
+.lead{color:var(--mu);margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px 20px;margin:12px 0;box-shadow:0 2px 0 rgba(16,18,67,.03)}
+label.f{display:block;font-weight:800;font-size:15px}
+input[type=text],input[type=number],textarea{width:100%;font:inherit;font-size:17px;padding:11px 14px;border:2px solid var(--line);border-radius:14px;background:#FBFAFF;color:var(--navy);margin-top:5px;min-height:48px}
+input:focus,textarea:focus{border-color:var(--pur);outline:none}
+textarea{min-height:92px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px 16px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.item{padding:16px 0;border-top:1px dashed var(--line)}.item:first-child{border-top:0;padding-top:4px}
 .q{font-weight:800;font-size:18px;margin:0 0 10px}
 .sc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.sc.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.opt{font:inherit;font-size:15px;font-weight:700;border:2px solid var(--li);background:var(--bg);color:var(--ink);border-radius:14px;padding:10px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:50px;text-align:center;line-height:1.2}
-.opt[aria-pressed=true]{border-color:var(--tq);background:var(--tq2)}
-.opt.miss{border-color:var(--co)}
-.note{background:var(--am2);border-radius:14px;padding:12px 14px;font-size:15px}
-.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
-.btn{font:inherit;font-weight:800;border:0;border-radius:14px;padding:12px 20px;min-height:48px;cursor:pointer;background:var(--tq);color:#fff;font-size:17px}
-.btn.go{background:#FBBF24;color:#0F172A}.btn.sec{background:var(--tq2);color:var(--ink)}
-.btn:disabled{opacity:.5;cursor:default}
-.canvasbox{border:2px dashed var(--li);border-radius:16px;overflow:hidden;background:#fff}
+.opt{font:inherit;font-size:14.5px;font-weight:800;border:2px solid var(--line);background:#FBFAFF;color:var(--navy);border-radius:16px;padding:10px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;min-height:52px;text-align:center;line-height:1.2;transition:transform .12s,border-color .12s}
+.opt:hover{border-color:#C9BBFB}
+.opt[aria-pressed=true]{border-color:var(--pur);background:var(--soft);transform:translateY(-2px);box-shadow:0 6px 14px rgba(142,45,246,.18)}
+.opt.miss{border-color:var(--rose);background:var(--rose2)}
+.opt .st{font-size:20px;letter-spacing:2px;color:var(--sun)}
+.note{background:var(--sun2);border-radius:16px;padding:12px 14px;font-size:15px}
+.secthead{display:flex;align-items:center;gap:12px;margin:22px 0 2px}
+.secthead img{height:64px;width:auto;flex:none}
+.secthead h2{margin:0}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.btn{font:inherit;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:18px;border:0;border-radius:16px;padding:12px 24px;min-height:52px;cursor:pointer;background:var(--grad);color:#fff;box-shadow:0 8px 18px rgba(91,60,245,.28)}
+.btn.sec{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+.btn:disabled{opacity:.55;cursor:default}
+.canvasbox{border:2px dashed #CFC4FA;border-radius:18px;overflow:hidden;background:#fff}
 .canvasbox canvas{display:block;width:100%;height:auto;cursor:crosshair;touch-action:none}
-.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
-.sw{width:38px;height:38px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1.5px var(--li);cursor:pointer;padding:0}
-.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--tq)}
-.tb{font:inherit;font-size:15px;font-weight:700;border:1.5px solid var(--li);background:var(--bg);color:var(--ink);border-radius:10px;padding:7px 11px;min-height:42px;cursor:pointer}
-.tb[aria-pressed=true]{border-color:var(--tq);background:var(--tq2)}
-.mission{display:inline-block;background:#FBBF24;color:#0F172A;border-radius:12px;padding:3px 12px;font-weight:900;font-size:14px}
-.done{text-align:center;padding:30px 10px}
-.done svg{width:min(220px,60vw);height:auto}
-.ok{background:var(--ve2);border-radius:14px;padding:14px 16px}
-.err{background:var(--co2);border-radius:14px;padding:14px 16px}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0F172A;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;z-index:9}.toast.on{opacity:1}
-@media (max-width:600px){.sc{grid-template-columns:repeat(2,minmax(0,1fr))}.sc.k3{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.sw{width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--pur)}
+.tb{font:inherit;font-size:15px;font-weight:800;border:2px solid var(--line);background:#FBFAFF;color:var(--navy);border-radius:12px;padding:7px 12px;min-height:42px;cursor:pointer}
+.tb[aria-pressed=true]{border-color:var(--pur);background:var(--soft)}
+.dtitle{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.dtitle h3{margin:0;font-size:21px}
+.opc{font-size:13px;font-weight:800;color:var(--ind);background:var(--soft);border-radius:999px;padding:3px 10px}
+.done{text-align:center;padding:24px 8px}
+.done img{height:200px;width:auto;margin:0 auto 6px;display:block}
+.ok{background:var(--ok2);border-radius:16px;padding:14px 16px}
+.err{background:var(--rose2);border-radius:16px;padding:14px 16px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;font-weight:800;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;z-index:9}.toast.on{opacity:1}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.mascot{animation:hop 2.6s ease-in-out infinite}
+@media (max-width:600px){.sc{grid-template-columns:repeat(2,minmax(0,1fr))}.sc.k3{grid-template-columns:repeat(3,minmax(0,1fr))}.hero .in{grid-template-columns:minmax(0,1fr) 110px}.bubble{font-size:14px}.bubble::after{display:none}.top img{height:28px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<header><div class="in">
- <div class="brand">NUVIKA GAME STUDIO · PARKOUR 3D EN UNITY</div>
- <h1>Mi bitácora de constructor</h1>
- <div class="steps" id="bar"><span></span><span></span><span></span><span></span><span></span></div>
+<div class="top"><div class="in"><img src="img/logo.webp" alt="Nuvika"><span class="tag">Clase demo · Parkour 3D en Unity</span></div></div>
+<section class="hero"><div class="in">
+ <div>
+  <div class="kicker">MI PRIMERA MISIÓN EN NUVIKA</div>
+  <h1 id="htitle">¡Hola, constructor(a)!</h1>
+  <div class="bubble" id="bubble"></div>
+ </div>
+ <img class="mascot" id="mascot" src="img/cuny_hola.webp" alt="Cuny, la mascota de Unity en Nuvika">
+ <div class="bar" id="bar"><span></span><span></span><span></span><span></span><span></span></div>
  <div class="steplbl" id="steplbl"></div>
-</div></header>
+</div></section>
 
 <main class="wrap">
  <section class="page" data-p="0">
-  <h2>¡Hola, constructor(a)!</h2>
-  <p class="lead">Queremos conocerte mejor para que tus próximos cursos sean todavía más divertidos. Esto no es un examen: no hay respuestas buenas ni malas. Responde con sinceridad.</p>
   <div class="card"><div class="grid">
-   <label class="f">Tu nombre y apellido<input type="text" data-f="nombre" autocomplete="name"></label>
-   <label class="f">Tu edad<input type="number" data-f="edad" min="5" max="18" inputmode="numeric"></label>
+   <label class="f">¿Cómo te llamas? (nombre y apellido)<input type="text" data-f="nombre" autocomplete="name"></label>
+   <label class="f">¿Cuántos años tienes?<input type="number" data-f="edad" min="5" max="18" inputmode="numeric"></label>
    <label class="f">¿En qué grado estás?<input type="text" data-f="grado"></label>
-   <label class="f">Nombre de tu profe de Nuvika<input type="text" data-f="tutor"></label>
-   <label class="f">Tu grupo u horario (si lo sabes)<input type="text" data-f="grupo"></label>
+   <label class="f">¿Cómo se llama tu profe de la clase demo?<input type="text" data-f="tutor"></label>
   </div></div>
-  <p class="note">Te tomará unos 30 minutos. Si necesitas parar, tus respuestas quedan guardadas en este computador y puedes seguir después desde el mismo navegador.</p>
+  <p class="note">Esto no es un examen: no hay respuestas buenas ni malas. Te tomará unos 15 minutos. Si necesitas parar, tus respuestas quedan guardadas en este navegador.</p>
  </section>
- <section class="page" data-p="1"><span class="mission">Misión 1</span><h2>Así soy cuando creo videojuegos</h2><p class="lead">Lee cada frase y toca la carita que más se parece a ti.</p><div class="card" id="m1"></div></section>
- <section class="page" data-p="2"><span class="mission">Misión 2 y 3</span><h2>Cómo me siento y qué quiero aprender</h2><p class="lead">Estas respuestas solo las leen tu profe y el equipo de Nuvika, para cuidarte.</p><div class="card" id="m2"></div><h2 style="margin-top:22px">¿Qué te gustaría aprender después?</h2><div class="card" id="m3"></div>
-  <div class="card"><label class="f">¿Qué fue lo que más te gustó del curso?<textarea data-ab="gusto"></textarea></label><label class="f" style="margin-top:12px">¿Qué fue lo más difícil para ti?<textarea data-ab="dificil"></textarea></label><label class="f" style="margin-top:12px">Si tu juego pudiera hablar, ¿qué diría de ti?<textarea data-ab="juego"></textarea></label></div></section>
- <section class="page" data-p="3"><span class="mission">Misión 4</span><h2>Mis dibujos</h2><p class="lead">Dibuja con el mouse, el dedo o un lápiz digital. Si prefieres, dibuja en papel, tómale una foto y súbela con el botón «Subir foto». Debajo de cada dibujo cuéntanos qué dibujaste.</p><div id="m4"></div></section>
+ <section class="page" data-p="1"><div class="card" id="m1"></div></section>
+ <section class="page" data-p="2">
+  <div class="secthead"><img src="img/mielita.webp" alt=""><div><h2>¿Cómo me siento?</h2><p class="lead" style="margin:0">Solo lo leen tu profe y el equipo de Nuvika, para cuidarte.</p></div></div>
+  <div class="card" id="m2"></div>
+  <div class="secthead"><img src="img/xotchil.webp" alt=""><div><h2>¿Qué me gustaría crear?</h2><p class="lead" style="margin:0">Marca cuánto te emociona cada idea.</p></div></div>
+  <div class="card" id="m3"></div>
+  <div class="card"><label class="f">¿Qué fue lo que más te gustó de la clase de hoy?<textarea data-ab="gusto"></textarea></label><label class="f" style="margin-top:12px">¿Hubo algo difícil o confuso?<textarea data-ab="dificil"></textarea></label><label class="f" style="margin-top:12px">Si sigues en Nuvika, ¿qué videojuego te gustaría crear?<textarea data-ab="crear"></textarea></label></div>
+ </section>
+ <section class="page" data-p="3"><div id="m4"></div></section>
  <section class="page" data-p="4"><div id="fin"></div></section>
- <div class="nav" id="nav"><button class="btn sec" id="prev">Atrás</button><button class="btn go" id="next">Siguiente</button></div>
+ <div class="nav" id="nav"><button class="btn sec" id="prev">Atrás</button><button class="btn" id="next">Siguiente</button></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 {
-/* Dirección de la aplicación web de Google Apps Script que guarda las respuestas en Drive.
-   Ver apps-script/LEEME.md. Si se deja vacía, el estudiante descarga un archivo para enviarlo a su profe. */
+/* Receptor de Google Apps Script que guarda las respuestas en Drive (ver apps-script/LEEME.md). */
 const ENDPOINT='https://script.google.com/macros/s/AKfycbzueAChf7S3wzRL01dl2ks9bUPosFm695CMHrn1kEmhnroUHl_i6cbNGLp1_WSprsFM6A/exec';
+const VERSION='demo-unity-1';
 
-const KID=[['a1','Cuando termino un nivel de mi juego, me siento orgulloso(a) de lo que hice.'],['f1','Si mi personaje cae en la lava muchas veces, lo vuelvo a intentar.'],['e1','Cuando me enojo, sé qué hacer para calmarme.'],['s1','Me gusta ayudar a un compañero cuando se queda atascado.'],['m1','Me emociona venir a la clase de Nuvika.'],['t1','Puedo seguir los pasos que explica el profe sin perderme.'],['a2','Creo que soy bueno(a) aprendiendo cosas nuevas en el computador.'],['f2','Cuando mi código no funciona, me dan ganas de dejarlo todo.'],['e2','A veces me enojo tanto que grito o golpeo cosas.'],['s2','Pido ayuda cuando la necesito.'],['m2','En casa sigo pensando en ideas para mi juego.'],['t2','Se me olvida lo que tenía que hacer a mitad de la tarea.'],['a3','Me da pena mostrar mi juego a los demás.'],['f3','Prefiero un reto difícil que uno muy fácil.'],['e3','Puedo decir con palabras cómo me siento.'],['s3','Me cuesta trabajar con otros niños.'],['m3','Me pregunto cómo funcionan los videojuegos por dentro.'],['t3','Termino las misiones que empiezo.'],['a4','Si alguien me dice que mi juego quedó bonito, le creo.'],['f4','Cuando me equivoco, busco otra forma de hacerlo.'],['e4','Si pierdo en un juego, se me pasa rápido.'],['s4','Escucho las ideas de los demás aunque sean distintas a las mías.'],['m4','Me aburro rápido en las clases.'],['t4','Cuando hay ruido, igual me puedo concentrar.']];
+/* Los códigos de ítem deben coincidir con tutor.html */
+const KID=[['a1','Me sentí orgulloso(a) de la ruta que construí hoy.'],['f1','Cuando algo no me salía a la primera, lo volvía a intentar.'],['e1','Cuando algo me frustra, sé qué hacer para calmarme.'],['s1','Me gustó participar con el grupo (hablando, en el chat o votando).'],['m1','Me gustaría seguir creando videojuegos en Nuvika.'],['t1','Pude seguir los pasos del profe sin perderme.'],['a2','Me da pena mostrar lo que hago a los demás.'],['f2','Si algo me sale mal en el computador, me dan ganas de dejarlo.'],['e2','Cuando pierdo en un juego, me enojo mucho.'],['s2','Cuando me quedo atascado(a), le pido ayuda al profe.'],['m2','Quiero saber cómo funcionan los videojuegos por dentro.'],['t2','Me distraigo fácilmente cuando estoy en el computador.']];
 const WB=[['b1','Muchos días me siento triste o sin ganas de hacer cosas.'],['b2','En el colegio o en internet alguien me molesta o me hace sentir mal.'],['b3','Me preocupo mucho por cosas que podrían pasar.'],['b4','Tengo a alguien en casa con quien puedo hablar de lo que siento.']];
-const INT=[['unity2','Hacer juegos 3D más grandes, con enemigos, menús y muchos niveles'],['roblox','Crear juegos para jugar en línea con mis amigos'],['minecraft','Construir y programar mundos con bloques'],['codeorg','Resolver acertijos y retos de lógica paso a paso'],['python','Escribir código de verdad, como los programadores'],['ai','Enseñarle a una computadora a reconocer cosas y a conversar'],['cyber','Ser detective digital y proteger cuentas de los hackers']];
-const DRAW=[['d1','Yo, creando mi videojuego','Dibújate a ti mismo trabajando en tu juego. ¿Dónde estás? ¿Qué cara tienes?','¿Quién es esa persona? ¿Qué está pensando o sintiendo?',1],['d2','El mundo de mi juego soñado','Si pudieras crear cualquier juego, ¿cómo sería su mundo? Dibuja el lugar, los personajes y los retos.','¿De qué se trata tu juego? ¿Qué es lo más divertido?',1],['d3','Cuando algo me sale mal…','Haz una historieta de dos partes: a la izquierda, algo que sale mal en tu juego; a la derecha, qué haces después.','¿Qué pasó? ¿Cómo te sentiste? ¿Qué hiciste para resolverlo?',1],['d4','Con quién me gusta crear y jugar (opcional)','Dibuja a las personas con las que te gusta jugar o crear cosas.','¿Quiénes son? ¿Qué hacen juntos?',0]];
+const INT=[['unity','Seguir creando mi parkour 3D en Unity: personaje, lava, monedas y portales'],['roblox','Crear juegos para jugar en línea con mis amigos'],['minecraft','Construir y programar mundos con bloques'],['codeorg','Resolver acertijos y retos de lógica paso a paso'],['python','Escribir código de verdad, como los programadores'],['ai','Enseñarle a una computadora a reconocer cosas y a conversar'],['cyber','Ser detective digital y proteger cuentas de los hackers']];
+const DRAW=[['d1','Yo, creando mi videojuego','Dibújate a ti mismo trabajando en tu juego. ¿Dónde estás? ¿Qué cara tienes?','¿Quién es esa persona? ¿Qué está pensando o sintiendo?',1],['d2','El juego que me gustaría crear','¿Cómo sería el mundo de tu juego soñado? Dibuja el lugar, los personajes y los retos.','¿De qué se trata tu juego? ¿Qué es lo más divertido?',1],['d3','Cuando algo me sale mal…','Una historieta de dos partes: a la izquierda, algo que sale mal; a la derecha, qué haces después.','¿Qué pasó? ¿Cómo te sentiste? ¿Qué hiciste?',0]];
 const KSC=['Nada como yo','Un poquito','Bastante','¡Muy como yo!'],ISC=['No mucho','Me gusta','¡Me encanta!'];
-const STEPS=['Paso 1 de 5 · Tus datos','Paso 2 de 5 · Misión 1','Paso 3 de 5 · Misiones 2 y 3','Paso 4 de 5 · Mis dibujos','Paso 5 de 5 · Enviar a mi profe'];
-const PALETTE=['#0F172A','#64748B','#EF4444','#F97316','#FBBF24','#22C55E','#0EA5E9','#6366F1','#A855F7','#EC4899','#92400E','#FFFFFF'];
-const FC=['#EF645B','#F59E0B','#38BDF8','#10B981'],MOUTH=['M12 28 Q20 21 28 28','M12 25 L28 25','M12 23 Q20 29 28 23','M11 22 Q20 33 29 22'];
-const KEY='nuvika_estudiante_v1';
+const STEPS=[
+ {t:'¡Hola, constructor(a)!',b:'¡Soy Cuny, el guía de Unity en Nuvika! Hoy construiste tu primer mundo 3D. Cuéntame un poco de ti.',m:'cuny_hola',l:'Paso 1 de 5 · Tus datos'},
+ {t:'Así me sentí en la clase',b:'Lee cada frase y toca la carita que más se parece a ti. ¡Sé sincero(a)!',m:'cuny_regla',l:'Paso 2 de 5 · Mi clase de hoy'},
+ {t:'Cómo me siento y qué quiero crear',b:'Mis amigas Mielita y Xotchil quieren conocerte mejor.',m:'cuny_hola',l:'Paso 3 de 5 · Yo y mis ideas'},
+ {t:'Mis dibujos',b:'Dibuja con el mouse, el dedo o un lápiz digital. También puedes dibujar en papel y subir una foto.',m:'cuny_lapiz',l:'Paso 4 de 5 · Mis dibujos'},
+ {t:'¡Misión casi cumplida!',b:'Revisa que todo esté listo y envíaselo a tu profe.',m:'cuny_feliz',l:'Paso 5 de 5 · Enviar'}];
+const PALETTE=['#101243','#64748B','#EF4444','#F97316','#FFC83D','#22C55E','#058FFE','#5B3CF5','#8E2DF6','#FF5C8A','#92400E','#FFFFFF'];
+const FC=['#FF7A7A','#FFB547','#5AB8FF','#2FD39A'],MOUTH=['M12 28 Q20 21 28 28','M12 25 L28 25','M12 23 Q20 29 28 23','M11 22 Q20 33 29 22'];
+const KEY='nuvika_demo_estudiante_v1';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const blank=()=>({id:'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),origen:'estudiante',datos:{fecha:new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10),curso:'Parkour 3D en Unity'},nino:{},wb:{},int:{},ab:{},dib:{},enviado:false});
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+const blank=()=>({id:'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),origen:'estudiante',version:VERSION,datos:{fecha:today(),curso:'Clase demo · Parkour 3D en Unity'},nino:{},wb:{},int:{},ab:{},dib:{},enviado:false});
 let S=blank(),page=0;
 try{const s=localStorage.getItem(KEY);if(s){const o=JSON.parse(s);if(o&&o.datos&&!o.enviado)S=Object.assign(blank(),o)}}catch(e){}
 let tSave;const save=()=>{clearTimeout(tSave);tSave=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},300)};
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2800)};
-const face=i=>`<svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="${FC[i]}"/><circle cx="14" cy="16" r="2.6" fill="#0F172A"/><circle cx="26" cy="16" r="2.6" fill="#0F172A"/><path d="${MOUTH[i]}" stroke="#0F172A" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`;
-const scale=(g,id,labels,faces)=>`<div class="sc${labels.length===3?' k3':''}" role="group">${labels.map((l,i)=>`<button type="button" class="opt" data-g="${g}" data-k="${id}" data-v="${i+1}" aria-pressed="${S[g][id]===i+1}">${faces?face(i):''}<span>${l}</span></button>`).join('')}</div>`;
-const items=(g,list,labels,faces)=>list.map(([id,t])=>`<div class="item" data-item="${g}:${id}"><p class="q">${esc(t)}</p>${scale(g,id,labels,faces)}</div>`).join('');
+const face=i=>`<svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="${FC[i]}"/><circle cx="14" cy="16" r="2.6" fill="#101243"/><circle cx="26" cy="16" r="2.6" fill="#101243"/><path d="${MOUTH[i]}" stroke="#101243" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`;
+const stars=i=>`<span class="st" aria-hidden="true">${'★'.repeat(i+1)}</span>`;
+const scale=(g,id,labels,kind)=>`<div class="sc${labels.length===3?' k3':''}" role="group">${labels.map((l,i)=>`<button type="button" class="opt" data-g="${g}" data-k="${id}" data-v="${i+1}" aria-pressed="${S[g][id]===i+1}">${kind==='face'?face(i):kind==='star'?stars(i):''}<span>${l}</span></button>`).join('')}</div>`;
+const items=(g,list,labels,kind)=>list.map(([id,t])=>`<div class="item" data-item="${g}:${id}"><p class="q">${esc(t)}</p>${scale(g,id,labels,kind)}</div>`).join('');
 
 function render(){
  $$('[data-f]').forEach(i=>i.value=S.datos[i.dataset.f]||'');
- $('#m1').innerHTML=items('nino',KID,KSC,true);
- $('#m2').innerHTML=items('wb',WB,KSC,true);
- $('#m3').innerHTML=items('int',INT,ISC,false);
+ $('#m1').innerHTML=items('nino',KID,KSC,'face');
+ $('#m2').innerHTML=items('wb',WB,KSC,'face');
+ $('#m3').innerHTML=items('int',INT,ISC,'star');
  $$('[data-ab]').forEach(i=>i.value=S.ab[i.dataset.ab]||'');
- $('#m4').innerHTML=DRAW.map(([id,t,p,ask])=>`<div class="card" data-draw="${id}"><h3 style="margin:0 0 4px">${esc(t)}</h3><p style="margin:0">${esc(p)}</p>
+ $('#m4').innerHTML=DRAW.map(([id,t,p,ask,req])=>`<div class="card" data-draw="${id}"><div class="dtitle"><h3>${esc(t)}</h3>${req?'':'<span class="opc">Opcional</span>'}</div><p style="margin:4px 0 0">${esc(p)}</p>
  <div class="tools">${PALETTE.map((c,j)=>`<button type="button" class="sw" style="background:${c}" data-c="${c}" aria-label="Color ${j+1}" aria-pressed="${j===0}"></button>`).join('')}</div>
  <div class="tools"><button class="tb" data-sz="3">Fino</button><button class="tb" data-sz="7" aria-pressed="true">Medio</button><button class="tb" data-sz="16">Grueso</button><button class="tb" data-er>Borrador</button><button class="tb" data-undo>Deshacer</button><button class="tb" data-clr>Borrar todo</button><label class="tb">Subir foto<input type="file" accept="image/*" data-up hidden></label></div>
  <div class="canvasbox"><canvas width="1000" height="700" aria-label="Lienzo para dibujar: ${esc(t)}"></canvas></div>
- <label class="f" style="margin-top:10px">${esc(ask)}<textarea data-rel="${id}" placeholder="Cuéntanos tu dibujo">${esc((S.dib[id]||{}).rel||'')}</textarea></label></div>`).join('');
+ <label class="f" style="margin-top:12px">${esc(ask)}<textarea data-rel="${id}" placeholder="Cuéntanos tu dibujo">${esc((S.dib[id]||{}).rel||'')}</textarea></label></div>`).join('');
  $$('[data-draw]').forEach(setupCanvas);
 }
 function setupCanvas(box){
  const id=box.dataset.draw,cv=$('canvas',box),ctx=cv.getContext('2d');
- let color='#0F172A',size=7,erase=false,down=false,last=null;const hist=[];
+ let color='#101243',size=7,erase=false,down=false,last=null;const hist=[];
  const white=()=>{ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height)};white();
  const src=(S.dib[id]||{}).img;if(src&&/^data:image\//.test(src)){const im=new Image();im.onload=()=>ctx.drawImage(im,0,0,cv.width,cv.height);im.src=src}
  const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
@@ -152,30 +187,34 @@ function setupCanvas(box){
   else if(t.hasAttribute('data-clr')){if(t.dataset.sure){snap();white();store();t.textContent='Borrar todo';delete t.dataset.sure}else{t.dataset.sure=1;t.textContent='¿Seguro? Toca otra vez';setTimeout(()=>{t.textContent='Borrar todo';delete t.dataset.sure},3000)}}});
  $('[data-up]',box).addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{snap();white();const k=Math.min(cv.width/im.width,cv.height/im.height),w=im.width*k,h=im.height*k;ctx.drawImage(im,(cv.width-w)/2,(cv.height-h)/2,w,h);store();toast('Foto agregada')};im.src=rd.result};rd.readAsDataURL(f)});
 }
-/* validación por paso */
 function missing(p){
- if(p===0){return ['nombre','edad','tutor'].filter(k=>!(S.datos[k]||'').toString().trim()).map(k=>`[data-f=${k}]`)}
+ if(p===0)return ['nombre','edad','tutor'].filter(k=>!(S.datos[k]||'').toString().trim()).map(k=>`[data-f=${k}]`);
  if(p===1)return KID.filter(([id])=>S.nino[id]==null).map(([id])=>`[data-item="nino:${id}"]`);
  if(p===2)return [...WB.filter(([id])=>S.wb[id]==null).map(([id])=>`[data-item="wb:${id}"]`),...INT.filter(([id])=>S.int[id]==null).map(([id])=>`[data-item="int:${id}"]`)];
  if(p===3)return DRAW.filter(d=>d[4]&&!(S.dib[d[0]]||{}).img).map(d=>`[data-draw=${d[0]}]`);
  return [];
 }
 function go(p){
- page=p;$$('.page').forEach(s=>s.classList.toggle('on',+s.dataset.p===p));
- $$('#bar span').forEach((s,i)=>s.classList.toggle('on',i<=p));$('#steplbl').textContent=STEPS[p];
- $('#prev').style.visibility=p===0||S.enviado?'hidden':'visible';
+ page=p;const st=STEPS[p];
+ $$('.page').forEach(s=>s.classList.toggle('on',+s.dataset.p===p));
+ $$('#bar span').forEach((s,i)=>s.classList.toggle('on',i<=p));
+ $('#steplbl').textContent=st.l;$('#htitle').textContent=st.t;
+ const n=(S.datos.nombre||'').trim().split(/\s+/)[0];
+ $('#bubble').textContent=n?st.b.replace('¡Sé sincero(a)!',`¡Sé sincero(a), ${n}!`):st.b;
+ $('#mascot').src=`img/${st.m}.webp`;
+ $('#prev').style.visibility=p===0||p===4||S.enviado?'hidden':'visible';
  $('#next').style.display=p===4?'none':'';
  if(p===4)renderFin();
  window.scrollTo({top:0});
 }
 function renderFin(){
- const n=(S.datos.nombre||'').split(' ')[0];
- $('#fin').innerHTML=S.enviado?`<div class="done">${trophy()}<h2>¡Listo, ${esc(n)}! Tu bitácora llegó a tu profe.</h2><p class="lead">Gracias por responder con sinceridad. Ya puedes cerrar esta página.</p></div>`:
- `<h2>¡Terminaste todas las misiones!</h2><p class="lead">Revisa que todo esté como quieres. Cuando estés listo, toca el botón para enviárselo a tu profe.</p>
- <div class="card"><p style="margin:0 0 6px"><b>${esc(S.datos.nombre||'')}</b> · ${esc(S.datos.edad||'')} años · Profe: ${esc(S.datos.tutor||'')}</p><p style="margin:0;color:var(--mu)">Misión 1: ${Object.keys(S.nino).length} de ${KID.length} · Misiones 2 y 3: ${Object.keys(S.wb).length+Object.keys(S.int).length} de ${WB.length+INT.length} · Dibujos: ${DRAW.filter(d=>(S.dib[d[0]]||{}).img).length} de ${DRAW.length}</p></div>
- <div class="nav"><button class="btn sec" id="back4">Volver a mis dibujos</button><button class="btn go" id="send">Enviar a mi profe</button></div><div id="sendmsg"></div>`;
+ const n=(S.datos.nombre||'').trim().split(/\s+/)[0];
+ if(S.enviado){$('#htitle').textContent='¡Misión cumplida!';$('#bubble').textContent=`¡Gracias, ${n}! Tu bitácora ya llegó a tu profe.`;}
+ $('#fin').innerHTML=S.enviado?`<div class="done"><img src="img/cuny_feliz.webp" alt=""><h2>¡Listo, ${esc(n)}!</h2><p class="lead">Tu bitácora llegó a tu profe. Gracias por responder con sinceridad. Ya puedes cerrar esta página.</p></div>`:
+ `<div class="card"><p class="fred" style="margin:0 0 6px;font-size:20px">${esc(S.datos.nombre||'')}</p><p style="margin:0 0 4px;color:var(--mu)">${esc(S.datos.edad||'')} años · Profe: ${esc(S.datos.tutor||'')}</p>
+ <p style="margin:0;color:var(--mu)">Mi clase: ${Object.keys(S.nino).length} de ${KID.length} · Yo y mis ideas: ${Object.keys(S.wb).length+Object.keys(S.int).length} de ${WB.length+INT.length} · Dibujos: ${DRAW.filter(d=>(S.dib[d[0]]||{}).img).length} de ${DRAW.length}</p></div>
+ <div class="nav"><button class="btn sec" id="back4">Volver a mis dibujos</button><button class="btn" id="send">Enviar a mi profe</button></div><div id="sendmsg"></div>`;
 }
-const trophy=()=>`<svg viewBox="0 0 200 180" aria-hidden="true"><ellipse cx="100" cy="166" rx="64" ry="9" fill="#0F172A" opacity=".12"/><rect x="62" y="132" width="76" height="26" rx="6" fill="#0284C7"/><rect x="88" y="104" width="24" height="30" fill="#F59E0B"/><path d="M52 24h96v34c0 34-22 56-48 56S52 92 52 58z" fill="#FBBF24"/><path d="M52 34H30c0 26 12 38 26 40M148 34h22c0 26-12 38-26 40" stroke="#FBBF24" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M70 34v24c0 18 10 30 22 36" stroke="#FFF4D6" stroke-width="7" fill="none" stroke-linecap="round" opacity=".8"/><path d="M100 44l7 14 15 2-11 10 3 15-14-7-14 7 3-15-11-10 15-2z" fill="#fff"/></svg>`;
 const slug=s=>(s||'estudiante').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/gi,'_').toLowerCase();
 function downloadCopy(){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download=`nuvika_${slug(S.datos.nombre)}_${S.datos.fecha}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);return true}catch(e){return false}}
 async function send(){
@@ -186,9 +225,8 @@ async function send(){
  if(ok){S.enviado=true;try{localStorage.removeItem(KEY)}catch(e){}renderFin();$('#prev').style.visibility='hidden';return}
  const dl=downloadCopy();
  $('#sendmsg').innerHTML=`<div class="${dl?'ok':'err'}" style="margin-top:14px">${dl?`<b>No pudimos enviarlo directamente, así que intentamos descargar un archivo con tus respuestas</b> (su nombre empieza por «nuvika_»). Búscalo en tu carpeta de Descargas y envíaselo a tu profe por WhatsApp o por correo.<br><br>Si no aparece ningún archivo, no cierres esta página y avísale a tu profe. Tus respuestas siguen guardadas en este navegador.`:'No pudimos enviar ni descargar tus respuestas. No cierres esta página y avísale a tu profe: tus respuestas siguen guardadas en este navegador.'}<p style="font-size:13px;opacity:.75;margin:10px 0 0">Detalle para tu profe: ${esc(why)}</p></div>`;
- b.disabled=false;b.textContent='Descargar otra vez';b.id='send';
+ b.disabled=false;b.textContent='Intentar otra vez';
 }
-/* eventos */
 document.addEventListener('click',e=>{
  const o=e.target.closest('.opt[data-g]');
  if(o){S[o.dataset.g][o.dataset.k]=+o.dataset.v;$$('.opt',o.parentElement).forEach(b=>{b.setAttribute('aria-pressed',b===o);b.classList.remove('miss')});save();return}
@@ -202,8 +240,8 @@ document.addEventListener('input',e=>{const t=e.target;
 $('#prev').onclick=()=>go(Math.max(0,page-1));
 $('#next').onclick=()=>{const m=missing(page);
  if(m.length){const first=$(m[0]);m.forEach(sel=>{const el=$(sel);if(el)$$('.opt',el).forEach(b=>b.classList.add('miss'))});
-  if(first){first.scrollIntoView({behavior:'smooth',block:'center'});if(first.focus&&first.matches('input'))first.focus()}
-  toast(page===0?'Escribe tu nombre, tu edad y el nombre de tu profe':page===3?'Te falta al menos un dibujo (el último es opcional)':`Te faltan ${m.length} respuesta${m.length>1?'s':''}`);return}
+  if(first){first.scrollIntoView({behavior:'smooth',block:'center'});if(first.matches('input'))first.focus()}
+  toast(page===0?'Escribe tu nombre, tu edad y el nombre de tu profe':page===3?'Te faltan los dibujos 1 y 2 (el 3 es opcional)':`Te faltan ${m.length} respuesta${m.length>1?'s':''}`);return}
  go(page+1)};
 render();go(0);
 }

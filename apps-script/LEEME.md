@@ -19,7 +19,7 @@ Con esto, cuando un estudiante toca **Enviar a mi profe**, sus respuestas y dibu
 ## Cómo lo usa el tutor
 
 1. En la carpeta de Drive, descarga el `.json` de su estudiante (las filas con alertas de bienestar aparecen resaltadas).
-2. Abre `tutor.html` → pestaña **1 · Datos** → **Importar .json**. Las respuestas y dibujos del estudiante se unen a la observación del tutor (si ya existe un estudiante con el mismo nombre, se combinan).
+2. Abre `tutor.html` → pestaña **1 · Datos** → **Importar bitácoras del estudiante (.json)**. Las respuestas y dibujos del estudiante se unen a la observación del tutor (si ya existe un estudiante con el mismo nombre, se combinan).
 3. Completa la observación, la rúbrica de los dibujos y genera el informe.
 
 ## Seguridad
